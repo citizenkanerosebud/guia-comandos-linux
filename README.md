@@ -1,23 +1,14 @@
 # Guía de comandos GNU/Linux
 
-Aplicación web de un solo archivo (HTML + CSS + JS, sin dependencias) que explica comandos de GNU/Linux en tres niveles (básicos, intermedios y avanzados) más un anexo de red y administración del sistema. Cada comando incluye una explicación y 3 ejemplos copiables.
+Qué incluye la aplicación
+60 comandos núcleo (15 básicos · 30 intermedios · 15 avanzados) + anexo de 26: 10 de red, 8 de seguridad de redes y 8 de seguridad del sistema. Cada ficha trae sintaxis, descripción, 2–3 ejemplos copiables y un tip práctico.
 
-- Básicos: válidos en cualquier distribución.
-- Intermedios, avanzados y anexo: orientados a Debian, Ubuntu y Fedora (y sus equivalentes de servidor).
+Terminal funcional en la cabecera: se auto-escribe al cargar y acepta órdenes (help, ls, man grep, sudo, clear, exit…), con autocompletado con Tab e historial con flechas. Escribir cualquier comando del temario te lleva directo a su ficha.
 
-## Uso
+Buscador estilo grep (atajo /) que filtra por nombre, descripción y ejemplos, más filtros por nivel con contadores.
+Modo estudio: marca comandos como dominados (con persistencia local), barras de progreso por sección y global, y botón de comando aleatorio.
 
-Abre `index.html` en el navegador: https://citizenkanerosebud.github.io/guia-comandos-linux/. No requiere servidor ni instalación.
-
-## Añadir comandos
-
-Edita el array `D` dentro de `index.html`. Cada comando tiene este formato:
-
-```js
-['nombre','Explicación.',[['ejemplo 1','nota'],['ejemplo 2','nota'],['ejemplo 3','nota']]]
-```
-
-Un cuarto elemento opcional en un ejemplo (`'Debian/Ubuntu'`) muestra una etiqueta de distribución.
+Cheatsheet descargable en .txt con todo el contenido.
 
 ## Licencia
 
