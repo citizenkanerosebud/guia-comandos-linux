@@ -22,7 +22,6 @@ body{
   background:var(--bg0); color:var(--txt); font-family:var(--body);
   font-size:15px; line-height:1.55; overflow-x:hidden; position:relative;
 }
-/* ── fondo por capas: resplandores + scanlines CRT ── */
 body::before{
   content:""; position:fixed; inset:0; z-index:-2;
   background:
@@ -37,11 +36,9 @@ body::after{
   opacity:.55; mix-blend-mode:multiply;
 }
 ::selection{background:var(--green);color:#04140a}
-a{color:inherit}
 button{font-family:inherit;cursor:pointer}
 code,kbd{font-family:var(--mono)}
 
-/* franja superior multicolor (paleta de niveles) */
 .strip{height:4px;display:flex}
 .strip i{flex:1}
 .strip i:nth-child(1){background:var(--green)}.strip i:nth-child(2){background:var(--amber)}
@@ -50,14 +47,13 @@ code,kbd{font-family:var(--mono)}
 
 .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
 
-/* ══════════ CABECERA: la terminal ══════════ */
+/* ══════════ CABECERA ══════════ */
 header.hero{padding:34px 0 10px}
 .brand{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;margin-bottom:22px}
 .brand h1{
   font-family:var(--disp);font-weight:400;font-size:clamp(2.9rem,6.5vw,4.6rem);
   line-height:.92;letter-spacing:1px;color:var(--txt);
-  text-shadow:0 0 18px rgba(76,224,138,.35);
-  animation:glow 3.4s ease-in-out infinite;
+  text-shadow:0 0 18px rgba(76,224,138,.35);animation:glow 3.4s ease-in-out infinite;
 }
 @keyframes glow{50%{text-shadow:0 0 26px rgba(76,224,138,.6)}}
 .brand h1 em{font-style:normal;color:var(--green)}
@@ -68,21 +64,14 @@ header.hero{padding:34px 0 10px}
 
 .term{
   background:#0a1017;border:1px solid var(--line2);border-radius:10px;
-  box-shadow:0 20px 60px rgba(0,0,0,.5), inset 0 0 60px rgba(76,201,240,.03);
-  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.5), inset 0 0 60px rgba(76,201,240,.03);overflow:hidden;
 }
-.term-bar{
-  display:flex;align-items:center;gap:8px;padding:10px 14px;
-  background:#101a24;border-bottom:1px solid var(--line);
-}
+.term-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#101a24;border-bottom:1px solid var(--line)}
 .dot{width:11px;height:11px;border-radius:50%}
 .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
 .term-bar .fname{margin-left:10px;font-family:var(--mono);font-size:.75rem;color:var(--dim)}
 .term-bar .right{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
-.term-body{
-  padding:18px 20px 14px;font-family:var(--mono);font-size:.86rem;
-  height:262px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;
-}
+.term-body{padding:18px 20px 14px;font-family:var(--mono);font-size:.86rem;height:262px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 .term-body .ln{white-space:pre-wrap;word-break:break-word;padding:1px 0}
 .ln .p{color:var(--green);font-weight:600}
 .ln .p .h{color:var(--cyan)}
@@ -93,37 +82,24 @@ header.hero{padding:34px 0 10px}
 .term-input .p .h{color:var(--cyan)}
 #tin{flex:1;background:none;border:none;outline:none;color:var(--txt);font:inherit;caret-color:var(--green)}
 
-/* fichas de nivel */
 .stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
-.stat{
-  display:flex;align-items:center;gap:10px;padding:8px 14px;
-  background:var(--panel);border:1px solid var(--line);border-radius:6px;
-  font-family:var(--mono);font-size:.78rem;color:var(--mut);
-  transition:transform .2s,border-color .2s;
-}
-.stat:hover{transform:translateY(-2px)}
+.stat{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-size:.78rem;color:var(--mut);transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-2px);border-color:var(--line2)}
 .stat b{font-family:var(--disp);font-size:1.5rem;line-height:1}
 .stat .sq{width:9px;height:9px;border-radius:2px}
-.c-basico  .sq,.sq.basico{background:var(--green)}   .c-basico  b{color:var(--green)}
-.c-inter   .sq,.sq.inter{background:var(--amber)}    .c-inter   b{color:var(--amber)}
-.c-avanz   .sq,.sq.avanz{background:var(--red)}      .c-avanz   b{color:var(--red)}
-.c-red     .sq,.sq.red{background:var(--cyan)}       .c-red     b{color:var(--cyan)}
-.c-segred  .sq,.sq.segred{background:var(--mag)}     .c-segred  b{color:var(--mag)}
-.c-segsys  .sq,.sq.segsys{background:var(--orange)}  .c-segsys  b{color:var(--orange)}
-.stat:hover{border-color:var(--line2)}
+.sq.basico{background:var(--green)} .c-basico b{color:var(--green)}
+.sq.inter{background:var(--amber)}  .c-inter b{color:var(--amber)}
+.sq.avanz{background:var(--red)}    .c-avanz b{color:var(--red)}
+.sq.red{background:var(--cyan)}     .c-red b{color:var(--cyan)}
+.sq.segred{background:var(--mag)}   .c-segred b{color:var(--mag)}
+.sq.segsys{background:var(--orange)}.c-segsys b{color:var(--orange)}
 
-/* ══════════ ESTRUCTURA PRINCIPAL ══════════ */
+/* ══════════ ESTRUCTURA ══════════ */
 .shell{display:grid;grid-template-columns:248px 1fr;gap:26px;padding:26px 0 60px}
-
-/* raíl lateral */
 .rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:14px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
 .panel h3{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
-.nav-item{
-  display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;
-  font-family:var(--mono);font-size:.76rem;color:var(--mut);padding:6px 8px;border-radius:5px;
-  border-left:2px solid transparent;transition:.18s;text-align:left;
-}
+.nav-item{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;font-family:var(--mono);font-size:.76rem;color:var(--mut);padding:6px 8px;border-radius:5px;border-left:2px solid transparent;transition:.18s;text-align:left}
 .nav-item .perm{color:var(--dim)}
 .nav-item .nm{font-weight:600}
 .nav-item .ct{margin-left:auto;color:var(--dim)}
@@ -135,32 +111,21 @@ header.hero{padding:34px 0 10px}
 .prog-big small{font-size:1.2rem;color:var(--dim)}
 .bar{height:7px;background:#0a121a;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .6s cubic-bezier(.2,.8,.2,1)}
-.rail-btn{
-  width:100%;padding:9px 12px;background:#0e1822;border:1px solid var(--line2);border-radius:6px;
-  color:var(--txt);font-family:var(--mono);font-size:.78rem;text-align:left;
-  display:flex;gap:8px;align-items:center;transition:.18s;margin-top:8px;
-}
+.rail-btn{width:100%;padding:9px 12px;background:#0e1822;border:1px solid var(--line2);border-radius:6px;color:var(--txt);font-family:var(--mono);font-size:.78rem;text-align:left;display:flex;gap:8px;align-items:center;transition:.18s;margin-top:8px}
 .rail-btn:hover{border-color:var(--green);color:var(--green);transform:translateY(-1px);box-shadow:0 4px 14px rgba(76,224,138,.15)}
 .legend{font-size:.7rem;font-family:var(--mono);color:var(--dim);line-height:1.9}
 .legend b{font-weight:600}
 
 /* ══════════ BARRA DE HERRAMIENTAS ══════════ */
 .toolbar{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,var(--bg1) 82%,transparent);padding:12px 0 16px;margin-bottom:6px}
-.grep-box{
-  display:flex;align-items:center;gap:6px;background:#0a1017;border:1px solid var(--line2);
-  border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:.85rem;
-  transition:border-color .2s, box-shadow .2s;
-}
+.grep-box{display:flex;align-items:center;gap:6px;background:#0a1017;border:1px solid var(--line2);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:.85rem;transition:border-color .2s, box-shadow .2s}
 .grep-box:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(76,224,138,.12)}
 .grep-box .pr{color:var(--amber);white-space:nowrap}
 .grep-box input{flex:1;background:none;border:none;outline:none;color:var(--txt);font:inherit}
 .grep-box .q{color:var(--dim)}
 .grep-box kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-size:.68rem;color:var(--dim)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.chip{
-  padding:5px 13px;border-radius:99px;border:1px solid var(--line2);background:transparent;
-  color:var(--mut);font-family:var(--mono);font-size:.74rem;transition:.18s;
-}
+.chip{padding:5px 13px;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--mut);font-family:var(--mono);font-size:.74rem;transition:.18s}
 .chip:hover{color:var(--txt);border-color:var(--dim);transform:translateY(-1px)}
 .chip.on{color:#08120c;font-weight:700}
 .chip.on[data-f="all"]{background:var(--txt);border-color:var(--txt)}
@@ -189,14 +154,9 @@ section.lvl{margin-bottom:48px;scroll-margin-top:90px}
 .divider .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
 .divider p{color:var(--mut);font-size:.85rem;max-width:340px}
 
-/* ══════════ TARJETAS DE COMANDO ══════════ */
+/* ══════════ TARJETAS ══════════ */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.cmd{
-  grid-column:span 1;background:var(--panel);border:1px solid var(--line);border-radius:8px;
-  overflow:hidden;opacity:0;transform:translateY(16px);
-  transition:opacity .5s,transform .5s,border-color .25s,box-shadow .25s;
-  position:relative;
-}
+.cmd{grid-column:span 1;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,border-color .25s,box-shadow .25s;position:relative}
 .cmd.in{opacity:1;transform:translateY(0)}
 .cmd.open{grid-column:1/-1}
 .cmd:hover{transform:translateY(-3px)}
@@ -251,20 +211,108 @@ section.lvl{margin-bottom:48px;scroll-margin-top:90px}
 .no-res b{color:var(--red)}
 
 footer{border-top:1px solid var(--line);padding:30px 0 40px;font-family:var(--mono);font-size:.75rem;color:var(--dim)}
-footer .keys{margin-top:8px;color:var(--dim)}
+footer .keys{margin-top:8px}
 footer kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-size:.66rem}
 footer .exit{color:var(--green)}
 
-#toast{
-  position:fixed;bottom:22px;right:22px;z-index:80;background:#0a1017;border:1px solid var(--green);
-  border-radius:6px;padding:10px 16px;font-family:var(--mono);font-size:.78rem;color:var(--green);
-  opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.5);
-}
+#toast{position:fixed;bottom:22px;right:22px;z-index:80;background:#0a1017;border:1px solid var(--green);border-radius:6px;padding:10px 16px;font-family:var(--mono);font-size:.78rem;color:var(--green);opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 #toast.show{opacity:1;transform:translateY(0)}
+
+/* ══════════ QUIZ ══════════ */
+.quiz-overlay{position:fixed;inset:0;z-index:70;background:rgba(3,7,11,.86);display:flex;align-items:center;justify-content:center;padding:18px}
+.quiz-overlay[hidden]{display:none}
+.quiz{width:min(700px,100%);max-height:92vh;display:flex;flex-direction:column;background:#0a1017;border:1px solid var(--line2);border-radius:10px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.65);animation:qin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes qin{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.quiz-body{padding:22px 26px 26px;overflow-y:auto;font-family:var(--mono);font-size:.88rem;scrollbar-width:thin}
+.qtitle{font-family:var(--disp);font-size:2.3rem;color:var(--txt);line-height:1}
+.qtitle em{font-style:normal;color:var(--amber)}
+.qsub{color:var(--dim);font-size:.75rem;margin:6px 0 18px}
+.qblock{margin-bottom:16px}
+.qlabel{display:block;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.qlvl,.qcnt{background:#0e1822;border:1px solid var(--line2);color:var(--mut);border-radius:6px;padding:9px 14px;font-family:var(--mono);font-size:.8rem;margin:0 8px 8px 0;transition:.15s}
+.qlvl:hover,.qcnt:hover{color:var(--txt);border-color:var(--dim)}
+.qlvl.sel{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.qcnt.sel{border-color:var(--cyan);color:var(--cyan)}
+.qlvl small{color:var(--dim);font-size:.64rem;margin-left:6px}
+.qstart{display:block;width:100%;margin-top:6px;padding:12px;background:var(--amber);border:none;border-radius:6px;color:#1a1206;font-family:var(--mono);font-weight:700;font-size:.9rem;transition:.2s}
+.qstart:disabled{background:#223141;color:var(--dim);cursor:not-allowed}
+.qstart:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,180,84,.35)}
+.qhint{color:var(--dim);font-size:.7rem;margin-top:12px;text-align:center}
+.qprog{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-size:.72rem;color:var(--dim)}
+.qprog .bar{flex:1;margin:0}
+.qprog .bar i{background:linear-gradient(90deg,var(--amber),var(--red))}
+.qscore{margin-left:auto;color:var(--green)}
+.qprompt{font-size:1rem;color:var(--txt);margin:10px 0 2px}
+.qprompt .qc{color:var(--amber)}
+.qquote{background:#0a141d;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:6px;padding:10px 14px;color:#c9f0dd;margin:10px 0 6px;word-break:break-word;font-size:.82rem}
+.qopt{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:#0e1822;border:1px solid var(--line);border-radius:6px;padding:11px 14px;color:var(--txt);font-family:var(--mono);font-size:.82rem;margin-top:8px;transition:.15s}
+.qopt:hover:not(:disabled){border-color:var(--cyan);transform:translateX(4px)}
+.qopt .key{color:var(--dim)}
+.qopt.right{border-color:var(--green);background:rgba(76,224,138,.12);color:var(--green)}
+.qopt.wrong{border-color:var(--red);background:rgba(255,107,107,.1);color:var(--red)}
+.qopt:disabled{cursor:default}
+.qfb{margin-top:14px;font-size:.8rem;min-height:1.3em}
+.qfb.ok{color:var(--green)} .qfb.bad{color:var(--red)}
+.qnext{margin-top:12px;padding:10px 18px;background:transparent;border:1px solid var(--green);color:var(--green);border-radius:6px;font-family:var(--mono);font-size:.82rem;transition:.15s}
+.qnext:hover{background:rgba(76,224,138,.12)}
+.qres-score{font-family:var(--disp);font-size:4.6rem;line-height:1;margin:12px 0 4px}
+.qres-msg{color:var(--mut);margin-bottom:6px}
+.qres-best{color:var(--dim);font-size:.72rem;margin-bottom:18px}
+.qrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qrow .qnext{margin-top:0}
+.qclose{background:none;border:1px solid var(--line2);color:var(--mut);border-radius:6px;padding:6px 12px;font-family:var(--mono);font-size:.72rem;margin-left:auto;transition:.15s}
+.qclose:hover{color:var(--red);border-color:var(--red)}
+
+/* ══════════ IMPRESIÓN / PDF ══════════ */
+.print-head{display:none}
+@media print{
+  @page{margin:13mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+  body::before,body::after,.strip,header.hero .term,.stats,.rail,.toolbar,footer,
+  #toast,.quiz-overlay,.caret,.no-res,.sec-bar,.cmd-head .arrow{display:none!important}
+  body{background:#fff!important;color:#16202a;font-size:9.2pt;line-height:1.35}
+  .wrap{max-width:100%;padding:0}
+  .print-head{display:block!important;border-bottom:2.5pt solid #16202a;padding-bottom:6px;margin-bottom:14px}
+  .print-head h1{font-family:var(--disp);font-size:24pt;color:#16202a}
+  .print-head p{color:#3d4d5c;font-family:var(--mono);font-size:8pt;margin-top:3px}
+  .brand{margin-bottom:10px}
+  .brand h1{color:#16202a!important;text-shadow:none!important;font-size:20pt}
+  .brand .sub{color:#3d4d5c;border-color:#c6d0d9}
+  .brand .sub b{color:#16202a}
+  .shell{display:block;padding:0}
+  .divider{margin:14px 0 10px}
+  .divider h2{color:#16202a}
+  .divider h2 span{color:#067a44!important}
+  .divider p{color:#3d4d5c}
+  section.lvl{margin-bottom:8px;break-before:page}
+  section.lvl:first-of-type{break-before:auto}
+  .prompt-line .u{color:#067a44!important}
+  .prompt-line .p{color:#5a6b7a!important}
+  .sec-head .desc{color:#3d4d5c}
+  .sec-meta,.sec-meta b{color:#16202a!important}
+  .grid{grid-template-columns:1fr 1fr;gap:6px}
+  .cmd{opacity:1!important;transform:none!important;break-inside:avoid;border:1px solid #b7c2cc;background:#fff}
+  .cmd.open{grid-column:span 1}
+  .cmd .more{grid-template-rows:1fr!important}
+  .tbar,.chk,.copy,.cmd.done::after{display:none!important}
+  .cmd-head{padding:8px 10px 0}
+  .pname,.pname::before{color:#16202a}
+  .lvl-tag{color:#33475a!important;border-color:#9fb0bf!important}
+  .short{color:#3d4d5c;padding:0 10px 8px}
+  .more-pad{border-top:1px dashed #c6d0d9;padding:0 10px 9px}
+  .syn{background:#f2f6f8;border:1px solid #c6d0d9;color:#16202a;padding:5px 8px;margin:7px 0}
+  .syn .lbl{color:#5a6b7a}
+  .dtxt{color:#3d4d5c;margin:6px 0;font-size:8.4pt}
+  .exs{gap:4px;margin-top:6px}
+  .exs li{background:#f7f9fb;border-color:#d3dce3;padding:4px 8px;font-size:7.6pt}
+  .exs code{color:#0a5a2e}
+  .exs .ed{color:#5a6b7a}
+  .tip{color:#8a5a00;background:#fff7ea;border-color:#e3c79a;padding:5px 8px;margin-top:7px;font-size:7.8pt}
+}
 
 @media(max-width:920px){
   .shell{grid-template-columns:1fr}
-  .rail{position:static;flex-direction:column}
+  .rail{position:static}
   .rail .panel.navpanel{order:-1}
   .nav-list{display:flex;flex-wrap:wrap;gap:6px}
   .nav-item{width:auto}
@@ -286,6 +334,12 @@ footer .exit{color:var(--green)}
   <div class="brand">
     <h1><em>60</em> COMANDOS LINUX<span class="caret"></span></h1>
     <p class="sub">Manual interactivo de supervivencia en la shell: <b>15 básicos</b>, <b>30 intermedios</b>, <b>15 avanzados</b> + un anexo de <b>redes y seguridad</b>. Haz clic en cualquier tarjeta para abrir su manual.</p>
+  </div>
+
+  <div class="print-head">
+    <h1>60 COMANDOS LINUX — MANUAL DE REFERENCIA</h1>
+    <p>15 básicos · 30 intermedios · 15 avanzados + anexo de redes y seguridad (26 comandos)</p>
+    <p>generado el <span id="printdate"></span></p>
   </div>
 
   <div class="term">
@@ -316,6 +370,8 @@ footer .exit{color:var(--green)}
       <div class="prog-big"><span id="pcount">0</span><small> / <span id="ptotal">86</span></small></div>
       <div class="bar"><i id="pfill"></i></div>
       <button class="rail-btn" id="btnrandom">🎲 <span>comando aleatorio</span></button>
+      <button class="rail-btn" id="btnquiz">🧠 <span>modo quiz</span></button>
+      <button class="rail-btn" id="btnprint">🖨 <span>imprimir / PDF</span></button>
       <button class="rail-btn" id="btndesc">⬇ <span>descargar cheatsheet</span></button>
     </div>
     <div class="panel legend">
@@ -345,18 +401,30 @@ footer .exit{color:var(--green)}
     </div>
 
     <div id="content"></div>
-    <div class="no-res" id="nores">man: <b>sin coincidencias</b> para tu búsqueda. Prueba con otro patrón o pulsa <kbd style="border:1px solid var(--line2);border-radius:4px;padding:0 5px">Esc</kbd>.</div>
+    <div class="no-res" id="nores">man: <b>sin coincidencias</b> para tu búsqueda. Prueba con otro patrón.</div>
 
     <footer>
       <div>ana@linux-lab:~$ echo "fin del manual" && <span class="exit">exit 0</span></div>
       <div class="keys">
-        <kbd>/</kbd> buscar · <kbd>Esc</kbd> cerrar tarjeta · <kbd>Tab</kbd> autocompletar en la terminal ·
-        clic en tarjeta = página de manual · botón ✓ = marcar como dominado
+        <kbd>/</kbd> buscar · <kbd>Esc</kbd> cerrar · <kbd>Tab</kbd> autocompletar · <kbd>1-4</kbd> responder quiz ·
+        clic en tarjeta = manual · botón ✓ = dominado
       </div>
       <div style="margin-top:8px">hecho con bash, café y ♥ — 60 comandos núcleo + 26 del anexo</div>
     </footer>
   </main>
 </div>
+</div>
+
+<!-- ════════ MODAL QUIZ ════════ -->
+<div class="quiz-overlay" id="quizOverlay" hidden>
+  <div class="quiz" role="dialog" aria-modal="true" aria-label="modo quiz">
+    <div class="term-bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="fname">examen@linux-lab: ~/quiz — bash</span>
+      <button class="qclose" id="quizClose" aria-label="cerrar quiz">✕ cerrar</button>
+    </div>
+    <div class="quiz-body" id="quizBody"></div>
+  </div>
 </div>
 
 <div id="toast">[ ok ] copiado</div>
@@ -472,6 +540,7 @@ const ALLCATS=[...CATS,...ANEXO.cats];
 const TOTAL=ALLCATS.reduce((a,c)=>a+c.items.length,0);
 const byName={};
 ALLCATS.forEach(c=>c.items.forEach(i=>{byName[i.n.toLowerCase()]=i; if(i.alt)byName[i.alt.toLowerCase().replace(/[^a-z0-9]/g,'')]=i;}));
+const colorOf=id=>({basico:'green',inter:'amber',avanz:'red',red:'cyan',segred:'mag',segsys:'orange'}[id]);
 
 const content=document.getElementById('content');
 const navlist=document.getElementById('navlist');
@@ -480,16 +549,14 @@ let learned=new Set();
 try{learned=new Set(JSON.parse(localStorage.getItem('lx60')||'[]'));}catch(e){}
 function saveL(){try{localStorage.setItem('lx60',JSON.stringify([...learned]));}catch(e){}}
 
-statsBox.innerHTML=ALLCATS.map(c=>`
+const statNames=['15 básicos','30 intermedios','15 avanzados','red','seg. redes','seg. sistema'];
+statsBox.innerHTML=ALLCATS.map((c,i)=>`
   <div class="stat c-${c.id}" data-cat="${c.id}">
-    <span class="sq"></span><b data-count="${c.items.length}">0</b><span>${c.id==='basico'?'básicos':c.id==='inter'?'intermedios':c.id==='avanz'?'avanzados':c.lvl.replace('Anexo · ','red: ').replace('Anexo · ','')}</span>
+    <span class="sq ${c.id}"></span><b data-count="${c.items.length}">0</b><span>${statNames[i]}</span>
   </div>`).join('');
-/* corrige etiquetas */
-[...statsBox.children].forEach((el,i)=>{
-  const names=['15 básicos','30 intermedios','15 avanzados','red','seg. redes','seg. sistema'];
-  el.querySelector('span:last-child').textContent=names[i];
+[...statsBox.children].forEach(el=>{
   el.style.cursor='pointer';
-  el.onclick=()=>{document.getElementById('sec-'+el.dataset.cat)?.scrollIntoView({behavior:'smooth'});};
+  el.onclick=()=>document.getElementById('sec-'+el.dataset.cat)?.scrollIntoView({behavior:'smooth'});
 });
 
 navlist.innerHTML=ALLCATS.map(c=>`
@@ -520,31 +587,27 @@ function cardHTML(c,it,idx){
     </div></div></div>
   </article>`;
 }
-
 function secHTML(c){
   return `<section class="lvl" id="sec-${c.id}">
     <div class="sec-head">
       <div>
-        <div class="prompt-line"><span class="u" style="color:var(--${c.id==='basico'?'green':c.id==='inter'?'amber':c.id==='avanz'?'red':c.id==='red'?'cyan':c.id==='segred'?'mag':'orange'})">ana@lab:${c.path}$</span> <span class="p">ls | wc -l → ${c.items.length}</span></div>
+        <div class="prompt-line"><span class="u" style="color:var(--${colorOf(c.id)})">ana@lab:${c.path}$</span> <span class="p">ls | wc -l → ${c.items.length}</span></div>
         <p class="desc">${c.desc}</p>
       </div>
       <div class="sec-meta"><b class="sec-done">0</b>/${c.items.length} dominados</div>
     </div>
-    <div class="sec-bar"><i style="background:var(--${c.id==='basico'?'green':c.id==='inter'?'amber':c.id==='avanz'?'red':c.id==='red'?'cyan':c.id==='segred'?'mag':'orange'})"></i></div>
+    <div class="sec-bar"><i style="background:var(--${colorOf(c.id)})"></i></div>
     <div class="grid">${c.items.map((it,i)=>cardHTML(c,it,i)).join('')}</div>
   </section>`;
 }
-
 content.innerHTML=CATS.map(secHTML).join('')+
   `<div class="divider" id="anexo"><h2>${ANEXO.titulo.split(' — ')[0]} <span>— ${ANEXO.titulo.split(' — ')[1]}</span></h2><span class="rule"></span><p>${ANEXO.desc}</p></div>`+
   ANEXO.cats.map(secHTML).join('');
-
 document.getElementById('ptotal').textContent=TOTAL;
 
-/* ═══════════════════ INTERACCIÓN DE TARJETAS ═══════════════════ */
+/* ═══════════════════ TARJETAS ═══════════════════ */
 const cardById={};
 document.querySelectorAll('.cmd').forEach(el=>cardById[el.dataset.id]=el);
-
 function toggleCard(el,open){
   const willOpen=open!==undefined?open:!el.classList.contains('open');
   el.classList.toggle('open',willOpen);
@@ -553,10 +616,7 @@ function toggleCard(el,open){
 content.addEventListener('click',e=>{
   const card=e.target.closest('.cmd'); if(!card)return;
   if(e.target.closest('.chk')){markDone(card);return;}
-  if(e.target.closest('.copy')){
-    const code=e.target.closest('li').querySelector('code').textContent;
-    copyText(code); return;
-  }
+  if(e.target.closest('.copy')){copyText(e.target.closest('li').querySelector('code').textContent);return;}
   if(e.target.closest('.cmd-head'))toggleCard(card);
 });
 content.addEventListener('keydown',e=>{
@@ -579,11 +639,10 @@ function updateProgress(){
     sec.querySelector('.sec-bar i').style.width=(done/c.items.length*100)+'%';
   });
 }
-/* restaurar aprendidos */
 learned.forEach(id=>cardById[id]?.classList.add('done'));
 updateProgress();
 
-/* ═══════════════════ FILTROS + BÚSQUEDA ═══════════════════ */
+/* ═══════════════════ FILTROS ═══════════════════ */
 let fCat='all';
 const chips=[...document.querySelectorAll('.chip')];
 chips.forEach(ch=>ch.addEventListener('click',()=>{
@@ -592,14 +651,6 @@ chips.forEach(ch=>ch.addEventListener('click',()=>{
 }));
 const searchInput=document.getElementById('search');
 searchInput.addEventListener('input',applyFilter);
-document.addEventListener('keydown',e=>{
-  if(e.key==='/'&&document.activeElement!==searchInput&&document.activeElement.id!=='tin'){e.preventDefault();searchInput.focus();}
-  if(e.key==='Escape'){
-    if(searchInput.value){searchInput.value='';applyFilter();}
-    else document.querySelectorAll('.cmd.open').forEach(c=>toggleCard(c,false));
-    searchInput.blur();
-  }
-});
 function applyFilter(){
   const q=searchInput.value.trim().toLowerCase();
   let visible=0;
@@ -607,9 +658,7 @@ function applyFilter(){
     const sec=document.getElementById('sec-'+c.id);
     let secVisible=0;
     sec.querySelectorAll('.cmd').forEach(el=>{
-      const okCat=fCat==='all'||el.dataset.cat===fCat;
-      const okQ=!q||el.dataset.txt.includes(q);
-      const show=okCat&&okQ;
+      const show=(fCat==='all'||el.dataset.cat===fCat)&&(!q||el.dataset.txt.includes(q));
       el.classList.toggle('hide',!show);
       if(show)secVisible++;
     });
@@ -620,13 +669,12 @@ function applyFilter(){
   document.getElementById('rescount').textContent=q||fCat!=='all'?`→ ${visible} resultado${visible!==1?'s':''}`:'';
 }
 
-/* ═══════════════════ REVEAL AL SCROLL ═══════════════════ */
+/* ═══════════════════ REVEAL + TOAST + COPIAR ═══════════════════ */
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
 }),{threshold:.08});
 document.querySelectorAll('.cmd').forEach(el=>io.observe(el));
 
-/* ═══════════════════ TOAST + COPIAR ═══════════════════ */
 const toast=document.getElementById('toast');let toastT;
 function showToast(msg){
   toast.textContent=msg;toast.classList.add('show');
@@ -634,9 +682,7 @@ function showToast(msg){
 }
 function copyText(t){
   const ok=()=>showToast('[ ok ] copiado al portapapeles');
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(ok).catch(()=>fb());
-  }else fb();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(fb);}else fb();
   function fb(){
     const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
     document.body.appendChild(ta);ta.select();
@@ -645,19 +691,20 @@ function copyText(t){
   }
 }
 
-/* ═══════════════════ BOTONES DEL RAÍL ═══════════════════ */
+/* ═══════════════════ RAÍL: ALEATORIO, PDF, CHEATSHEET ═══════════════════ */
 document.getElementById('btnrandom').addEventListener('click',()=>{
   const visible=[...document.querySelectorAll('.cmd:not(.hide)')];
   const pool=visible.length?visible:[...document.querySelectorAll('.cmd')];
   const pick=pool[Math.floor(Math.random()*pool.length)];
-  const sec=pick.closest('section');
-  if(fCat!=='all'&&sec.classList.contains('hide')){
-    chips[0].click();
-  }
+  if(pick.closest('section').classList.contains('hide'))chips[0].click();
   toggleCard(pick,true);
   pick.scrollIntoView({behavior:'smooth',block:'center'});
   pick.classList.remove('flash');void pick.offsetWidth;pick.classList.add('flash');
   showToast('[ rnd ] '+pick.dataset.name);
+});
+document.getElementById('btnprint').addEventListener('click',()=>{
+  document.getElementById('printdate').textContent=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  window.print();
 });
 document.getElementById('btndesc').addEventListener('click',()=>{
   let txt='60 COMANDOS LINUX + ANEXO — CHEATSHEET\n'+'='.repeat(46)+'\n\n';
@@ -677,16 +724,180 @@ document.getElementById('btndesc').addEventListener('click',()=>{
   showToast('[ ok ] cheatsheet descargado');
 });
 
-/* ═══════════════════ CONTADORES ANIMADOS ═══════════════════ */
+/* contadores animados */
 document.querySelectorAll('[data-count]').forEach(el=>{
   const target=+el.dataset.count;let cur=0;
   const step=()=>{cur=Math.min(target,cur+1);el.textContent=cur;if(cur<target)requestAnimationFrame(step);};
   setTimeout(step,300+Math.random()*400);
 });
 
+/* ═══════════════════ MODO QUIZ ═══════════════════ */
+const quizOverlay=document.getElementById('quizOverlay');
+const quizBody=document.getElementById('quizBody');
+let best={};try{best=JSON.parse(localStorage.getItem('lx60-best')||'{}');}catch(e){}
+function saveBest(){try{localStorage.setItem('lx60-best',JSON.stringify(best));}catch(e){}}
+
+const QLEVELS=[
+  {id:'basico',label:'básico',cats:['basico']},
+  {id:'inter',label:'intermedio',cats:['inter']},
+  {id:'avanz',label:'avanzado',cats:['avanz']},
+  {id:'anexo',label:'anexo · redes & seguridad',cats:['red','segred','segsys']},
+  {id:'todo',label:'todo el temario (86)',cats:ALLCATS.map(c=>c.id)}
+];
+let quiz={level:null,n:5,questions:[],i:0,score:0,locked:false};
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function poolFor(cats){return ALLCATS.filter(c=>cats.includes(c.id)).flatMap(c=>c.items.map(it=>({it,cat:c})));}
+function buildQuestions(cats,n){
+  const pool=shuffle(poolFor(cats));
+  const picks=pool.slice(0,Math.min(n,pool.length));
+  return picks.map(({it,cat})=>{
+    const type=['name','desc','code'][Math.floor(Math.random()*3)];
+    const others=shuffle(pool.filter(p=>p.it.n!==it.n)).slice(0,3);
+    let prompt,quote=null,correct,options;
+    if(type==='name'){
+      prompt='¿Qué comando hace esto?'; quote=it.s;
+      correct=it.n+(it.alt||'');
+      options=shuffle([correct,...others.map(o=>o.it.n+(o.it.alt||''))]);
+    }else if(type==='desc'){
+      prompt=`¿Qué hace <span class="qc">$ ${it.n}${it.alt||''}</span>?`;
+      correct=it.s;
+      options=shuffle([correct,...others.map(o=>o.it.s)]);
+    }else{
+      const ex=it.ex[Math.floor(Math.random()*it.ex.length)][0];
+      prompt='¿A qué comando pertenece este ejemplo?'; quote=ex;
+      correct=it.n;
+      options=shuffle([correct,...others.map(o=>o.it.n)]);
+    }
+    return {prompt,quote,correct,options,explain:`${it.n}${it.alt||''} — ${it.s} (${cat.lvl})`};
+  });
+}
+function openQuiz(){quizOverlay.hidden=false;renderSetup();}
+function closeQuiz(){quizOverlay.hidden=true;}
+document.getElementById('btnquiz').addEventListener('click',openQuiz);
+document.getElementById('quizClose').addEventListener('click',closeQuiz);
+quizOverlay.addEventListener('click',e=>{if(e.target===quizOverlay)closeQuiz();});
+
+function renderSetup(){
+  quizBody.innerHTML=`
+    <div class="qtitle">MODO <em>QUIZ</em><span class="caret"></span></div>
+    <p class="qsub">$ examen.sh --evaluar-conocimientos</p>
+    <div class="qblock"><span class="qlabel">1 · elige nivel</span>
+      ${QLEVELS.map(l=>`<button class="qlvl" data-q="${l.id}">${l.label}${best[l.id]?`<small>mejor: ${best[l.id]}</small>`:''}</button>`).join('')}
+    </div>
+    <div class="qblock"><span class="qlabel">2 · número de preguntas</span>
+      <button class="qcnt sel" data-n="5">5</button>
+      <button class="qcnt" data-n="10">10</button>
+      <button class="qcnt" data-n="0">todas</button>
+    </div>
+    <button class="qstart" id="qstart" disabled>▶ comenzar examen</button>
+    <p class="qhint">consejo: también puedes responder con las teclas 1-4</p>`;
+  let sel=null,n=5;
+  const start=quizBody.querySelector('#qstart');
+  quizBody.querySelectorAll('.qlvl').forEach(b=>b.onclick=()=>{
+    quizBody.querySelectorAll('.qlvl').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');sel=b.dataset.q;start.disabled=false;
+  });
+  quizBody.querySelectorAll('.qcnt').forEach(b=>b.onclick=()=>{
+    quizBody.querySelectorAll('.qcnt').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');n=+b.dataset.n;
+  });
+  start.onclick=()=>{
+    const lv=QLEVELS.find(l=>l.id===sel);
+    const pool=poolFor(lv.cats);
+    quiz={level:lv,n:n||pool.length,questions:buildQuestions(lv.cats,n||pool.length),i:0,score:0,locked:false};
+    renderQuestion();
+  };
+}
+function renderQuestion(){
+  const q=quiz.questions[quiz.i],total=quiz.questions.length;
+  quiz.locked=false;
+  quizBody.innerHTML=`
+    <div class="qprog"><span>pregunta ${quiz.i+1}/${total}</span>
+      <div class="bar"><i style="width:${quiz.i/total*100}%"></i></div>
+      <span class="qscore">aciertos: ${quiz.score}</span></div>
+    <p class="qsub">$ examen --nivel ${quiz.level.label}</p>
+    <div class="qprompt">${q.prompt}</div>
+    ${q.quote?`<div class="qquote">${q.quote}</div>`:''}
+    <div class="qopts">${q.options.map((o,i)=>`<button class="qopt" data-i="${i}"><span class="key">[${i+1}]</span><span>${o}</span></button>`).join('')}</div>
+    <div class="qfb" id="qfb"></div>`;
+  quizBody.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  if(quiz.locked)return;quiz.locked=true;
+  const q=quiz.questions[quiz.i];
+  const opts=[...quizBody.querySelectorAll('.qopt')];
+  opts.forEach(b=>b.disabled=true);
+  const chosen=q.options[i],correct=chosen===q.correct;
+  opts[i].classList.add(correct?'right':'wrong');
+  if(!correct)opts.find(b=>b.textContent.includes(q.correct))?.classList.add('right');
+  if(correct)quiz.score++;
+  const fb=quizBody.querySelector('#qfb');
+  fb.className='qfb '+(correct?'ok':'bad');
+  fb.innerHTML=(correct?'[ ok ] correcto. ':'[ fail ] la respuesta era: '+q.correct+'. ')+q.explain;
+  const btn=document.createElement('button');
+  btn.className='qnext';
+  btn.textContent=quiz.i+1<quiz.questions.length?'siguiente ▶ (Enter)':'ver resultados ▶ (Enter)';
+  btn.onclick=next;
+  fb.appendChild(document.createElement('br'));
+  fb.appendChild(btn);
+  btn.focus();
+}
+function next(){
+  quiz.i++;
+  quiz.i<quiz.questions.length?renderQuestion():renderResults();
+}
+function renderResults(){
+  const total=quiz.questions.length,pct=Math.round(quiz.score/total*100);
+  const key=quiz.level.id;
+  const prev=best[key];
+  const record=`${quiz.score}/${total}`;
+  const newBest=!prev||quiz.score/total>prev.p;
+  if(newBest){best[key]={s:quiz.score,t:total,p:quiz.score/total};saveBest();}
+  const msg=pct===100?'root absoluto — sudo sin remordimientos':
+            pct>=80?'sysadmin en ciernes — muy sólido':
+            pct>=60?'usuario competente — repasa los fallos':
+            pct>=40?'script kiddie con futuro — sigue practicando':
+            'kernel panic — vuelve al manual y reintenta';
+  const col=pct>=80?'var(--green)':pct>=60?'var(--amber)':'var(--red)';
+  quizBody.innerHTML=`
+    <div class="qtitle">RESULTADO<span class="caret"></span></div>
+    <p class="qsub">$ examen --nivel ${quiz.level.label} → exit code ${pct>=60?0:1}</p>
+    <div class="qres-score" style="color:${col}">${quiz.score}<span style="color:var(--dim)">/${total}</span></div>
+    <p class="qres-msg">${msg} — <b style="color:${col}">${pct}%</b></p>
+    <p class="qres-best">${newBest?'★ nuevo récord personal':`mejor marca: ${prev.s}/${prev.t}`} · nivel ${quiz.level.label}</p>
+    <div class="qrow">
+      <button class="qnext" id="qretry">↻ repetir nivel</button>
+      <button class="qnext" id="qmenu" style="border-color:var(--amber);color:var(--amber)">≡ cambiar nivel</button>
+      <button class="qnext" id="qout" style="border-color:var(--dim);color:var(--mut)">✕ cerrar</button>
+    </div>`;
+  quizBody.querySelector('#qretry').onclick=()=>{
+    const pool=poolFor(quiz.level.cats);
+    quiz={...quiz,questions:buildQuestions(quiz.level.cats,quiz.n),i:0,score:0,locked:false};
+    renderQuestion();
+  };
+  quizBody.querySelector('#qmenu').onclick=renderSetup;
+  quizBody.querySelector('#qout').onclick=closeQuiz;
+}
+/* teclado del quiz: 1-4 responden, Enter avanza, Esc cierra */
+document.addEventListener('keydown',e=>{
+  if(quizOverlay.hidden)return;
+  if(e.key==='Escape'){closeQuiz();return;}
+  if(e.key==='Enter'){
+    const btn=quizBody.querySelector('.qfb .qnext');
+    if(btn)btn.click();
+    return;
+  }
+  const num=parseInt(e.key,10);
+  if(num>=1&&num<=4&&!quiz.locked){
+    const btns=quizBody.querySelectorAll('.qopt');
+    if(btns.length)btns[num-1]?.click();
+  }
+});
+
 /* ═══════════════════ TERMINAL DE LA CABECERA ═══════════════════ */
 const tout=document.getElementById('tout'),tin=document.getElementById('tin');
-const P='<span class="p"><span class="h">estudiante@linux-lab</span>:~$</span> ';
+const P='<span class="p" style="color:var(--green)"><span class="h" style="color:var(--cyan)">estudiante@linux-lab</span>:~$</span> ';
 function addLine(html,cls){
   const d=document.createElement('div');d.className='ln'+(cls?' '+cls:'');d.innerHTML=html;
   tout.appendChild(d);tout.scrollTop=tout.scrollHeight;return d;
@@ -700,6 +911,7 @@ const boot=[
   ['out','[ ok ] módulo intermedio ......... 30/30 comandos','ok'],
   ['out','[ ok ] módulo avanzado ........... 15/15 comandos','ok'],
   ['out','[ ok ] anexos red & seguridad .... 26/26 comandos','ok'],
+  ['out','[ ok ] modo quiz y versión PDF ... disponibles','ok'],
   ['out','Listo. Escribe "help" para probar la terminal.','dm']
 ];
 let bi=0;
@@ -714,12 +926,26 @@ function bootStep(){
       if(i>=text.length){clearInterval(iv);line.querySelector('.caret')?.remove();setTimeout(bootStep,220);}
     },34);
   }else{
-    addLine(text,cls);setTimeout(bootStep,cls.startsWith('ok')?260:140);
+    addLine(text,cls);setTimeout(bootStep,cls&&cls.startsWith('ok')?240:140);
   }
 }
 setTimeout(bootStep,500);
 
 const hist=[];let hi=-1;
+function escapeHTML(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+function openMan(key){
+  const item=byName[key];
+  const el=[...document.querySelectorAll('.cmd')].find(c=>c.dataset.name.toLowerCase().replace(/[^a-z0-9]/g,'')===key);
+  if(!el){addLine('man: sin entrada para '+escapeHTML(item.n),'er');return;}
+  if(fCat!=='all')chips[0].click();
+  searchInput.value='';applyFilter();
+  addLine(`Abriendo manual de <b style="color:var(--green)">${item.n}</b>…`,'ok');
+  toggleCard(el,true);
+  setTimeout(()=>{
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+  },80);
+}
 function runCmd(raw){
   const line=raw.trim();
   addLine(P+escapeHTML(raw));
@@ -727,16 +953,17 @@ function runCmd(raw){
   hist.push(line);hi=hist.length;
   const [cmd,...rest]=line.split(/\s+/);
   const key=cmd.toLowerCase().replace(/[^a-z0-9]/g,'');
-  const restStr=rest.join(' ');
   switch(key){
     case 'help':
       addLine('órdenes disponibles:','dm');
-      addLine('  man &lt;comando&gt;   abre la ficha de uno de los 86 comandos','');
+      addLine('  man <comando>   abre la ficha de uno de los 86 comandos','');
+      addLine('  quiz            abre el modo examen','ok');
       addLine('  ls              lista las secciones del temario','');
       addLine('  clear           limpia la pantalla','');
       addLine('  whoami · date · pwd · uname  (sí, funcionan)','');
       addLine('  exit            cierra sesión (es broma)','dm');
       break;
+    case 'quiz': case 'examen': openQuiz(); addLine('lanzando modo quiz…','ok'); break;
     case 'clear': tout.innerHTML=''; break;
     case 'ls':
       addLine(ALLCATS.map(c=>`<span style="color:var(--${colorOf(c.id)})">${c.id}/</span> <span class="dm">(${c.items.length})</span>`).join('  '));
@@ -756,29 +983,14 @@ function runCmd(raw){
     case 'man':{
       const target=(rest[0]||'').toLowerCase().replace(/[^a-z0-9]/g,'');
       if(target&&byName[target])openMan(target);
-      else addLine('man: uso → man &lt;comando&gt;, p. ej. man grep','wa');
+      else addLine('man: uso → man <comando>, p. ej. man grep','wa');
       break;
     }
     default:
-      if(byName[key]){openMan(key);}
+      if(byName[key])openMan(key);
       else addLine(`bash: ${escapeHTML(cmd)}: orden no encontrada — escribe "help"`,'er');
   }
 }
-function colorOf(id){return {basico:'green',inter:'amber',avanz:'red',red:'cyan',segred:'mag',segsys:'orange'}[id];}
-function openMan(key){
-  const item=byName[key];
-  const el=[...document.querySelectorAll('.cmd')].find(c=>c.dataset.name.toLowerCase().replace(/[^a-z0-9]/g,'')===key);
-  if(!el){addLine('man: sin entrada para '+escapeHTML(item.n),'er');return;}
-  if(fCat!=='all'){chips[0].click();}
-  searchInput.value='';applyFilter();
-  addLine(`Abriendo manual de <b style="color:var(--green)">${item.n}</b>…`,'ok');
-  toggleCard(el,true);
-  setTimeout(()=>{
-    el.scrollIntoView({behavior:'smooth',block:'center'});
-    el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
-  },80);
-}
-function escapeHTML(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
 tin.addEventListener('keydown',e=>{
   if(e.key==='Enter'){runCmd(tin.value);tin.value='';}
   else if(e.key==='ArrowUp'){e.preventDefault();if(hi>0)tin.value=hist[--hi];}
@@ -787,7 +999,9 @@ tin.addEventListener('keydown',e=>{
     e.preventDefault();
     const cur=tin.value.trim().toLowerCase();
     if(cur){
-      const match=Object.keys(byName).find(n=>n.startsWith(cur.replace(/[^a-z0-9]/g,'')));
+      const clean=cur.replace(/[^a-z0-9]/g,'');
+      if(clean.startsWith('quiz')){tin.value='quiz';return;}
+      const match=Object.keys(byName).find(n=>n.startsWith(clean));
       if(match)tin.value='man '+match;
     }
   }
