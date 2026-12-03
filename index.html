@@ -1,120 +1,799 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guía de comandos GNU/Linux</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>60 Comandos Linux — Manual Interactivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f4;--fg:#1d2321;--mut:#5d6a65;--card:#fff;--bd:#d9dfdb;--ac:#0b6e5b;--acf:#fff;--code:#10201c;--codefg:#d7f5e6;--warn:#8a4b00}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1715;--fg:#e4ece8;--mut:#93a39c;--card:#17211e;--bd:#2a3833;--ac:#4cc9a3;--acf:#07231b;--code:#0a100e;--codefg:#c8f0de;--warn:#f0b35c}}
-:root[data-theme="dark"]{--bg:#0f1715;--fg:#e4ece8;--mut:#93a39c;--card:#17211e;--bd:#2a3833;--ac:#4cc9a3;--acf:#07231b;--code:#0a100e;--codefg:#c8f0de;--warn:#f0b35c}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Inter",system-ui,sans-serif}
-.w{max-width:860px;margin:0 auto;padding:20px 16px 60px}
-h1{font:700 clamp(1.7rem,5vw,2.5rem)/1.15 "JetBrains Mono",ui-monospace,monospace;margin:.4em 0 .2em}
-.sub{color:var(--mut);max-width:60ch;margin:0 0 18px}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--bd)}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}
-.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 14px;border-radius:8px;font:inherit;font-size:.92rem;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ac);color:var(--acf);border-color:var(--ac);font-weight:600}
-input{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.lv{margin:18px 0 6px;color:var(--mut)}
-details{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0}
-summary{cursor:pointer;padding:12px 14px;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-summary::-webkit-details-marker{display:none}
-summary b{font:700 1.05rem "JetBrains Mono",ui-monospace,monospace;color:var(--ac)}
-summary span{color:var(--mut);font-size:.9rem;flex:1 1 220px}
-.in{padding:0 14px 14px}
-.in p{margin:0 0 10px}
-.ex{display:flex;gap:8px;align-items:stretch;margin:8px 0 2px}
-code{flex:1;min-width:0;overflow-x:auto;white-space:pre;background:var(--code);color:var(--codefg);padding:8px 10px;border-radius:6px;font:.88rem "JetBrains Mono",ui-monospace,monospace}
-.ex button{border:1px solid var(--bd);background:none;color:var(--mut);border-radius:6px;padding:0 10px;font:inherit;font-size:.8rem;cursor:pointer}
-.n{color:var(--mut);font-size:.86rem;margin:0 0 6px}
-.tag{display:inline-block;font-size:.8rem;color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:0 8px;margin-bottom:8px}
-.tip{border-left:3px solid var(--ac);padding:2px 12px;color:var(--mut);margin:14px 0}
-.empty{color:var(--mut);padding:30px 0;text-align:center}
+:root{
+  --bg0:#080d12; --bg1:#0c1319; --panel:#101a23; --panel2:#0b1219;
+  --line:#1d2b3a; --line2:#2c4156;
+  --txt:#d9e4ee; --mut:#8ba2b5; --dim:#59738a;
+  --green:#4ce08a; --amber:#ffb454; --red:#ff6b6b;
+  --cyan:#4cc9f0; --mag:#e46bd8; --orange:#ff8f40;
+  --mono:'JetBrains Mono',monospace; --disp:'VT323',monospace; --body:'IBM Plex Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg0); color:var(--txt); font-family:var(--body);
+  font-size:15px; line-height:1.55; overflow-x:hidden; position:relative;
+}
+/* ── fondo por capas: resplandores + scanlines CRT ── */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(900px 500px at 12% -5%, rgba(76,224,138,.07), transparent 60%),
+    radial-gradient(800px 600px at 105% 20%, rgba(76,201,240,.06), transparent 60%),
+    radial-gradient(700px 700px at 80% 110%, rgba(255,180,84,.05), transparent 60%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:60; pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+  opacity:.55; mix-blend-mode:multiply;
+}
+::selection{background:var(--green);color:#04140a}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+code,kbd{font-family:var(--mono)}
+
+/* franja superior multicolor (paleta de niveles) */
+.strip{height:4px;display:flex}
+.strip i{flex:1}
+.strip i:nth-child(1){background:var(--green)}.strip i:nth-child(2){background:var(--amber)}
+.strip i:nth-child(3){background:var(--red)}.strip i:nth-child(4){background:var(--cyan)}
+.strip i:nth-child(5){background:var(--mag)}.strip i:nth-child(6){background:var(--orange)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+
+/* ══════════ CABECERA: la terminal ══════════ */
+header.hero{padding:34px 0 10px}
+.brand{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;margin-bottom:22px}
+.brand h1{
+  font-family:var(--disp);font-weight:400;font-size:clamp(2.9rem,6.5vw,4.6rem);
+  line-height:.92;letter-spacing:1px;color:var(--txt);
+  text-shadow:0 0 18px rgba(76,224,138,.35);
+  animation:glow 3.4s ease-in-out infinite;
+}
+@keyframes glow{50%{text-shadow:0 0 26px rgba(76,224,138,.6)}}
+.brand h1 em{font-style:normal;color:var(--green)}
+.caret{display:inline-block;width:.5em;height:.9em;background:var(--green);vertical-align:-8%;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.brand .sub{max-width:520px;color:var(--mut);font-size:.95rem;border-left:3px solid var(--line2);padding-left:14px}
+.brand .sub b{color:var(--txt)}
+
+.term{
+  background:#0a1017;border:1px solid var(--line2);border-radius:10px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5), inset 0 0 60px rgba(76,201,240,.03);
+  overflow:hidden;
+}
+.term-bar{
+  display:flex;align-items:center;gap:8px;padding:10px 14px;
+  background:#101a24;border-bottom:1px solid var(--line);
+}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.term-bar .fname{margin-left:10px;font-family:var(--mono);font-size:.75rem;color:var(--dim)}
+.term-bar .right{margin-left:auto;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
+.term-body{
+  padding:18px 20px 14px;font-family:var(--mono);font-size:.86rem;
+  height:262px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;
+}
+.term-body .ln{white-space:pre-wrap;word-break:break-word;padding:1px 0}
+.ln .p{color:var(--green);font-weight:600}
+.ln .p .h{color:var(--cyan)}
+.ln.ok{color:var(--green)} .ln.wa{color:var(--amber)} .ln.er{color:var(--red)}
+.ln.cy{color:var(--cyan)} .ln.mg{color:var(--mag)} .ln.dm{color:var(--dim)}
+.term-input{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.86rem}
+.term-input .p{color:var(--green);white-space:nowrap}
+.term-input .p .h{color:var(--cyan)}
+#tin{flex:1;background:none;border:none;outline:none;color:var(--txt);font:inherit;caret-color:var(--green)}
+
+/* fichas de nivel */
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.stat{
+  display:flex;align-items:center;gap:10px;padding:8px 14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;
+  font-family:var(--mono);font-size:.78rem;color:var(--mut);
+  transition:transform .2s,border-color .2s;
+}
+.stat:hover{transform:translateY(-2px)}
+.stat b{font-family:var(--disp);font-size:1.5rem;line-height:1}
+.stat .sq{width:9px;height:9px;border-radius:2px}
+.c-basico  .sq,.sq.basico{background:var(--green)}   .c-basico  b{color:var(--green)}
+.c-inter   .sq,.sq.inter{background:var(--amber)}    .c-inter   b{color:var(--amber)}
+.c-avanz   .sq,.sq.avanz{background:var(--red)}      .c-avanz   b{color:var(--red)}
+.c-red     .sq,.sq.red{background:var(--cyan)}       .c-red     b{color:var(--cyan)}
+.c-segred  .sq,.sq.segred{background:var(--mag)}     .c-segred  b{color:var(--mag)}
+.c-segsys  .sq,.sq.segsys{background:var(--orange)}  .c-segsys  b{color:var(--orange)}
+.stat:hover{border-color:var(--line2)}
+
+/* ══════════ ESTRUCTURA PRINCIPAL ══════════ */
+.shell{display:grid;grid-template-columns:248px 1fr;gap:26px;padding:26px 0 60px}
+
+/* raíl lateral */
+.rail{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.panel h3{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.nav-item{
+  display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;
+  font-family:var(--mono);font-size:.76rem;color:var(--mut);padding:6px 8px;border-radius:5px;
+  border-left:2px solid transparent;transition:.18s;text-align:left;
+}
+.nav-item .perm{color:var(--dim)}
+.nav-item .nm{font-weight:600}
+.nav-item .ct{margin-left:auto;color:var(--dim)}
+.nav-item:hover{background:#16222e;color:var(--txt);border-left-color:currentColor;transform:translateX(3px)}
+.nav-item.c-basico .nm{color:var(--green)} .nav-item.c-inter .nm{color:var(--amber)}
+.nav-item.c-avanz .nm{color:var(--red)}   .nav-item.c-red .nm{color:var(--cyan)}
+.nav-item.c-segred .nm{color:var(--mag)}  .nav-item.c-segsys .nm{color:var(--orange)}
+.prog-big{font-family:var(--disp);font-size:2.4rem;line-height:1;color:var(--txt)}
+.prog-big small{font-size:1.2rem;color:var(--dim)}
+.bar{height:7px;background:#0a121a;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.rail-btn{
+  width:100%;padding:9px 12px;background:#0e1822;border:1px solid var(--line2);border-radius:6px;
+  color:var(--txt);font-family:var(--mono);font-size:.78rem;text-align:left;
+  display:flex;gap:8px;align-items:center;transition:.18s;margin-top:8px;
+}
+.rail-btn:hover{border-color:var(--green);color:var(--green);transform:translateY(-1px);box-shadow:0 4px 14px rgba(76,224,138,.15)}
+.legend{font-size:.7rem;font-family:var(--mono);color:var(--dim);line-height:1.9}
+.legend b{font-weight:600}
+
+/* ══════════ BARRA DE HERRAMIENTAS ══════════ */
+.toolbar{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,var(--bg1) 82%,transparent);padding:12px 0 16px;margin-bottom:6px}
+.grep-box{
+  display:flex;align-items:center;gap:6px;background:#0a1017;border:1px solid var(--line2);
+  border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:.85rem;
+  transition:border-color .2s, box-shadow .2s;
+}
+.grep-box:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(76,224,138,.12)}
+.grep-box .pr{color:var(--amber);white-space:nowrap}
+.grep-box input{flex:1;background:none;border:none;outline:none;color:var(--txt);font:inherit}
+.grep-box .q{color:var(--dim)}
+.grep-box kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-size:.68rem;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.chip{
+  padding:5px 13px;border-radius:99px;border:1px solid var(--line2);background:transparent;
+  color:var(--mut);font-family:var(--mono);font-size:.74rem;transition:.18s;
+}
+.chip:hover{color:var(--txt);border-color:var(--dim);transform:translateY(-1px)}
+.chip.on{color:#08120c;font-weight:700}
+.chip.on[data-f="all"]{background:var(--txt);border-color:var(--txt)}
+.chip.on[data-f="basico"]{background:var(--green);border-color:var(--green)}
+.chip.on[data-f="inter"]{background:var(--amber);border-color:var(--amber)}
+.chip.on[data-f="avanz"]{background:var(--red);border-color:var(--red)}
+.chip.on[data-f="red"]{background:var(--cyan);border-color:var(--cyan)}
+.chip.on[data-f="segred"]{background:var(--mag);border-color:var(--mag)}
+.chip.on[data-f="segsys"]{background:var(--orange);border-color:var(--orange)}
+#rescount{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+
+/* ══════════ SECCIONES ══════════ */
+section.lvl{margin-bottom:48px;scroll-margin-top:90px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 20px;margin-bottom:6px}
+.prompt-line{font-family:var(--disp);font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:.5px}
+.prompt-line .u{color:var(--green)} .prompt-line .p{color:var(--dim)}
+.sec-head .desc{color:var(--mut);font-size:.85rem;max-width:520px}
+.sec-meta{margin-left:auto;text-align:right;font-family:var(--mono);font-size:.72rem;color:var(--dim)}
+.sec-meta b{color:var(--txt)}
+.sec-bar{height:4px;background:#0a121a;border-radius:99px;margin:10px 0 18px;overflow:hidden;max-width:420px}
+.sec-bar i{display:block;height:100%;width:0;transition:width .5s}
+
+.divider{display:flex;align-items:center;gap:16px;margin:52px 0 30px;scroll-margin-top:90px}
+.divider h2{font-family:var(--disp);font-size:clamp(1.9rem,4vw,2.6rem);color:var(--txt);white-space:nowrap}
+.divider h2 span{color:var(--cyan)}
+.divider .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.divider p{color:var(--mut);font-size:.85rem;max-width:340px}
+
+/* ══════════ TARJETAS DE COMANDO ══════════ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.cmd{
+  grid-column:span 1;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;opacity:0;transform:translateY(16px);
+  transition:opacity .5s,transform .5s,border-color .25s,box-shadow .25s;
+  position:relative;
+}
+.cmd.in{opacity:1;transform:translateY(0)}
+.cmd.open{grid-column:1/-1}
+.cmd:hover{transform:translateY(-3px)}
+.cmd.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--glow),0 0 30px var(--glow)}100%{box-shadow:none}}
+.c-basico{--glow:rgba(76,224,138,.5)}  .c-inter{--glow:rgba(255,180,84,.5)}
+.c-avanz{--glow:rgba(255,107,107,.5)} .c-red{--glow:rgba(76,201,240,.5)}
+.c-segred{--glow:rgba(228,107,216,.5)}.c-segsys{--glow:rgba(255,143,64,.5)}
+.cmd:hover{border-color:var(--glow);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.cmd.done{opacity:.85}
+.cmd.done::after{content:"✓ dominado";position:absolute;top:34px;right:12px;font-family:var(--mono);font-size:.6rem;color:var(--green);letter-spacing:.08em}
+.tbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.tbar .dot{width:8px;height:8px}
+.tbar .fname{margin-left:6px;font-family:var(--mono);font-size:.66rem;color:var(--dim)}
+.tbar .chk{margin-left:auto;background:none;border:1px solid var(--line2);border-radius:4px;color:transparent;width:22px;height:22px;font-size:.7rem;line-height:1;transition:.18s}
+.tbar .chk:hover{border-color:var(--green);color:var(--dim)}
+.cmd.done .chk{background:var(--green);border-color:var(--green);color:#06170d}
+.cmd-head{display:flex;align-items:center;gap:10px;padding:14px 16px 4px;cursor:pointer}
+.pname{font-family:var(--mono);font-weight:700;font-size:1.02rem;color:var(--txt)}
+.pname::before{content:"$ ";color:var(--dim);font-weight:400}
+.lvl-tag{margin-left:auto;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid}
+.c-basico .lvl-tag{color:var(--green);border-color:rgba(76,224,138,.4)}
+.c-inter  .lvl-tag{color:var(--amber);border-color:rgba(255,180,84,.4)}
+.c-avanz  .lvl-tag{color:var(--red);border-color:rgba(255,107,107,.4)}
+.c-red    .lvl-tag{color:var(--cyan);border-color:rgba(76,201,240,.4)}
+.c-segred .lvl-tag{color:var(--mag);border-color:rgba(228,107,216,.4)}
+.c-segsys .lvl-tag{color:var(--orange);border-color:rgba(255,143,64,.4)}
+.short{padding:2px 16px 14px;color:var(--mut);font-size:.85rem}
+.cmd-head .arrow{color:var(--dim);font-size:.7rem;transition:transform .3s}
+.cmd.open .arrow{transform:rotate(90deg)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.cmd.open .more{grid-template-rows:1fr}
+.more-in{overflow:hidden;min-height:0}
+.more-pad{padding:0 16px 16px;border-top:1px dashed var(--line)}
+.syn{margin:12px 0;background:#0a1017;border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:5px;padding:9px 12px;font-family:var(--mono);font-size:.8rem}
+.syn .lbl{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+.c-basico .syn{border-left-color:var(--green)} .c-inter .syn{border-left-color:var(--amber)}
+.c-avanz .syn{border-left-color:var(--red)} .c-red .syn{border-left-color:var(--cyan)}
+.c-segred .syn{border-left-color:var(--mag)} .c-segsys .syn{border-left-color:var(--orange)}
+.dtxt{color:var(--mut);font-size:.86rem;margin:10px 0}
+.exs{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.exs li{display:flex;align-items:flex-start;gap:10px;background:#0b141d;border:1px solid var(--line);border-radius:5px;padding:8px 10px;font-size:.8rem;transition:border-color .2s}
+.exs li:hover{border-color:var(--line2)}
+.exs code{color:#c9f0dd;font-size:.78rem;word-break:break-all}
+.exs .ed{color:var(--dim);font-size:.72rem;flex:1;min-width:120px}
+.copy{background:none;border:1px solid var(--line2);border-radius:4px;color:var(--dim);font-family:var(--mono);font-size:.64rem;padding:3px 8px;white-space:nowrap;transition:.18s}
+.copy:hover{color:var(--green);border-color:var(--green)}
+.tip{margin-top:12px;font-size:.78rem;color:var(--amber);background:rgba(255,180,84,.06);border:1px dashed rgba(255,180,84,.3);border-radius:5px;padding:8px 11px}
+.tip b{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em}
+.hide{display:none!important}
+.no-res{font-family:var(--mono);color:var(--dim);padding:30px;border:1px dashed var(--line2);border-radius:8px;text-align:center;display:none}
+.no-res b{color:var(--red)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-family:var(--mono);font-size:.75rem;color:var(--dim)}
+footer .keys{margin-top:8px;color:var(--dim)}
+footer kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;padding:1px 6px;font-size:.66rem}
+footer .exit{color:var(--green)}
+
+#toast{
+  position:fixed;bottom:22px;right:22px;z-index:80;background:#0a1017;border:1px solid var(--green);
+  border-radius:6px;padding:10px 16px;font-family:var(--mono);font-size:.78rem;color:var(--green);
+  opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.5);
+}
+#toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:920px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;flex-direction:column}
+  .rail .panel.navpanel{order:-1}
+  .nav-list{display:flex;flex-wrap:wrap;gap:6px}
+  .nav-item{width:auto}
+  .term-body{height:230px}
+  .sec-meta{margin-left:0;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
 </style>
 </head>
 <body>
-<div class="w">
-<h1>$ man linux</h1>
-<p class="sub">Comandos de GNU/Linux explicados con ejemplos. Los básicos funcionan en cualquier distribución; los niveles superiores y el anexo piensan en Debian, Ubuntu y Fedora (y sus versiones de servidor).</p>
-<div class="bar">
-<div class="tabs" role="tablist" id="tabs"></div>
-<input id="q" type="search" placeholder="Buscar comando o palabra (ej. permisos, red, copiar)" aria-label="Buscar">
+<div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="wrap">
+
+<!-- ════════ CABECERA ════════ -->
+<header class="hero">
+  <div class="brand">
+    <h1><em>60</em> COMANDOS LINUX<span class="caret"></span></h1>
+    <p class="sub">Manual interactivo de supervivencia en la shell: <b>15 básicos</b>, <b>30 intermedios</b>, <b>15 avanzados</b> + un anexo de <b>redes y seguridad</b>. Haz clic en cualquier tarjeta para abrir su manual.</p>
+  </div>
+
+  <div class="term">
+    <div class="term-bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="fname">estudiante@linux-lab: ~/comandos — bash</span>
+      <span class="right">80×24 · utf-8</span>
+    </div>
+    <div class="term-body" id="tout"></div>
+    <div class="term-input" style="padding:0 20px 16px">
+      <span class="p"><span class="h">estudiante@linux-lab</span>:~$</span>
+      <input id="tin" autocomplete="off" spellcheck="false" placeholder="escribe help y pulsa Enter…" aria-label="terminal interactiva">
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+</header>
+
+<!-- ════════ CUERPO ════════ -->
+<div class="shell">
+  <aside class="rail">
+    <div class="panel navpanel">
+      <h3>ls -la ~/temario</h3>
+      <div class="nav-list" id="navlist"></div>
+    </div>
+    <div class="panel">
+      <h3>progreso</h3>
+      <div class="prog-big"><span id="pcount">0</span><small> / <span id="ptotal">86</span></small></div>
+      <div class="bar"><i id="pfill"></i></div>
+      <button class="rail-btn" id="btnrandom">🎲 <span>comando aleatorio</span></button>
+      <button class="rail-btn" id="btndesc">⬇ <span>descargar cheatsheet</span></button>
+    </div>
+    <div class="panel legend">
+      <b style="color:var(--green)">verde</b> básico · <b style="color:var(--amber)">ámbar</b> intermedio<br>
+      <b style="color:var(--red)">rojo</b> avanzado · <b style="color:var(--cyan)">cian</b> red<br>
+      <b style="color:var(--mag)">magenta</b> seg. redes · <b style="color:var(--orange)">naranja</b> seg. sistema
+    </div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <div class="grep-box">
+        <span class="pr">$ grep -i "</span>
+        <input id="search" placeholder="buscar comando, uso o ejemplo…" aria-label="buscar comandos">
+        <span class="q">"</span><kbd>/</kbd>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip on" data-f="all">todos · 86</button>
+        <button class="chip" data-f="basico">básicos · 15</button>
+        <button class="chip" data-f="inter">intermedios · 30</button>
+        <button class="chip" data-f="avanz">avanzados · 15</button>
+        <button class="chip" data-f="red">red · 10</button>
+        <button class="chip" data-f="segred">seg. redes · 8</button>
+        <button class="chip" data-f="segsys">seg. sistema · 8</button>
+        <span id="rescount"></span>
+      </div>
+    </div>
+
+    <div id="content"></div>
+    <div class="no-res" id="nores">man: <b>sin coincidencias</b> para tu búsqueda. Prueba con otro patrón o pulsa <kbd style="border:1px solid var(--line2);border-radius:4px;padding:0 5px">Esc</kbd>.</div>
+
+    <footer>
+      <div>ana@linux-lab:~$ echo "fin del manual" && <span class="exit">exit 0</span></div>
+      <div class="keys">
+        <kbd>/</kbd> buscar · <kbd>Esc</kbd> cerrar tarjeta · <kbd>Tab</kbd> autocompletar en la terminal ·
+        clic en tarjeta = página de manual · botón ✓ = marcar como dominado
+      </div>
+      <div style="margin-top:8px">hecho con bash, café y ♥ — 60 comandos núcleo + 26 del anexo</div>
+    </footer>
+  </main>
 </div>
-<div id="out"></div>
 </div>
+
+<div id="toast">[ ok ] copiado</div>
+
 <script>
-const D=[
-{id:'b',t:'Básicos',d:'Para empezar. Válidos en cualquier distribución.',c:[
-['ls','Lista el contenido de un directorio.',[['ls -l','Formato largo: permisos, dueño, tamaño y fecha'],['ls -lah','Incluye ocultos y tamaños legibles'],['ls -lt /var/log','Ordena por fecha de modificación']]],
-['cd','Cambia de directorio.',[['cd /etc','Ruta absoluta'],['cd ..','Sube un nivel'],['cd -','Vuelve al directorio anterior; «cd» a secas va a tu home']]],
-['pwd','Muestra la ruta del directorio actual.',[['pwd',''],['pwd -P','Resuelve enlaces simbólicos'],['echo "Estoy en $(pwd)"','Úsalo dentro de otros comandos']]],
-['mkdir','Crea directorios.',[['mkdir proyectos',''],['mkdir -p app/src/css','Crea toda la ruta de golpe'],['mkdir dia{1,2,3}','Crea dia1, dia2 y dia3']]],
-['touch','Crea un archivo vacío o actualiza su fecha.',[['touch notas.txt',''],['touch a.txt b.txt c.txt','Varios a la vez'],['touch -d "2026-01-01" viejo.txt','Fija una fecha concreta']]],
-['cp','Copia archivos y directorios.',[['cp a.txt b.txt',''],['cp -r fotos fotos_copia','-r para directorios'],['cp -i *.jpg ~/imagenes','-i pregunta antes de sobrescribir']]],
-['mv','Mueve o renombra.',[['mv viejo.txt nuevo.txt','Renombrar'],['mv informe.pdf ~/docs/','Mover'],['mv -i *.log /tmp','Pregunta antes de sobrescribir']]],
-['rm','Borra archivos. No hay papelera: es definitivo.',[['rm prueba.txt',''],['rm -r carpeta','Borra un directorio y su contenido'],['rm -i *.tmp','Confirma cada borrado (recomendado al empezar)']]],
-['cat','Muestra el contenido de un archivo.',[['cat /etc/hostname',''],['cat -n script.sh','Numera las líneas'],['cat a.txt b.txt > todo.txt','Concatena en un archivo nuevo']]],
-['less','Lee archivos largos página a página (q para salir, / para buscar).',[['less /var/log/syslog',''],['less -N config.conf','Con números de línea'],['ls -l /etc | less','Pagina la salida de otro comando']]],
-['echo','Imprime texto o variables.',[['echo "Hola"',''],['echo $HOME','Valor de una variable'],['echo "linea" >> log.txt','Añade al final de un archivo']]],
-['man','Manual de cualquier comando (q para salir).',[['man ls',''],['man -k copiar','Busca páginas por palabra clave'],['ls --help','Ayuda rápida de la mayoría de comandos']]]
+/* ═══════════════════ DATOS ═══════════════════ */
+const CATS=[
+{id:'basico',lvl:'Básico',path:'~/basico',desc:'Nivel 1 — Supervivencia en la shell: navegar, ver, crear, mover y borrar.',items:[
+{n:'pwd',s:'Imprime el directorio de trabajo actual',syn:'pwd [-L|-P]',d:'Muestra la ruta absoluta del directorio donde te encuentras. Es el punto de partida para orientarte en el árbol de directorios.',ex:[['pwd','muestra la ruta completa, p. ej. /home/ana'],['pwd -P','resuelve enlaces simbólicos a la ruta física']],t:'Tu prompt ya suele mostrarlo en forma corta (~ = tu home).'},
+{n:'ls',s:'Lista archivos y directorios',syn:'ls [opciones] [ruta]',d:'El comando más repetido de todos: muestra el contenido de un directorio con tantos detalles como pidas.',ex:[['ls -la','lista todo (incluso ocultos) con detalles y permisos'],['ls -lh /var','tamaños legibles (K, M, G)'],['ls -R','recursivo: todo el subárbol']],t:'Combínalo con sort: ls -lt ordena por fecha de modificación.'},
+{n:'cd',s:'Cambia de directorio',syn:'cd [directorio]',d:'Te mueve por el sistema de ficheros. Sin argumentos te lleva a tu directorio personal.',ex:[['cd ~','va a tu home (igual que cd solo)'],['cd ..','sube un nivel'],['cd -','vuelve al directorio anterior']],t:'cd - es un "botón de deshacer": alterna entre los dos últimos directorios.'},
+{n:'mkdir',s:'Crea directorios',syn:'mkdir [-p] nombre...',d:'Crea uno o varios directorios nuevos. Con -p genera toda la rama de carpetas intermedias si no existen.',ex:[['mkdir proyecto','crea un directorio simple'],['mkdir -p a/b/c','crea la jerarquía completa de una vez']],t:'mkdir -p nunca falla aunque la carpeta ya exista: ideal para scripts.'},
+{n:'touch',s:'Crea archivos vacíos o actualiza fechas',syn:'touch [opciones] archivo',d:'Si el archivo no existe lo crea vacío; si existe actualiza sus marcas de tiempo de acceso y modificación.',ex:[['touch notas.txt','crea un archivo vacío'],['touch -t 202501010900 viejo.txt','le pone fecha y hora concretas']],t:'Útil para "refrescar" archivos que vigilan herramientas de build o make.'},
+{n:'cp',s:'Copia archivos y directorios',syn:'cp [-r] origen destino',d:'Duplica archivos. Para copiar carpetas completas necesitas el modo recursivo -r.',ex:[['cp informe.txt backup/','copia a un directorio'],['cp -r fotos/ fotos_copia/','copia recursiva de carpeta'],['cp -i *.txt docs/','pide confirmación antes de sobrescribir']],t:'-a (archive) preserva permisos, fechas y enlaces: perfecto para respaldos.'},
+{n:'mv',s:'Mueve o renombra archivos',syn:'mv origen destino',d:'Traslada archivos de un sitio a otro; si origen y destino están en el mismo directorio, funciona como renombrar.',ex:[['mv borrador.txt final.txt','renombra el archivo'],['mv *.log /var/log/antiguos/','mueve varios a la vez']],t:'A diferencia de cp, mv no necesita -r para directorios.'},
+{n:'rm',s:'Elimina archivos y directorios',syn:'rm [-rfi] ruta...',d:'Borra de forma definitiva: en Linux no existe papelera para la línea de comandos. Úsalo con respeto.',ex:[['rm notas.txt','borra un archivo'],['rm -r carpeta/','borra carpeta y contenido'],['rm -i *','pide confirmación por archivo']],t:'Con rm -rf no hay vuelta atrás: verifica siempre la ruta antes de pulsar Enter.'},
+{n:'cat',s:'Muestra y concatena archivos',syn:'cat [-n] archivo...',d:'Imprime el contenido de uno o varios archivos en la terminal. Clásico para ver configuraciones cortas.',ex:[['cat /etc/hostname','muestra un archivo pequeño'],['cat parte1.txt parte2.txt > todo.txt','concatena en uno nuevo'],['cat -n script.sh','numera las líneas']],t:'Para archivos enormes usa less; cat los escupiría todos de golpe.'},
+{n:'echo',s:'Imprime texto, variables y expansiones',syn:'echo [-n] [texto]',d:'Escribe en pantalla lo que le pases: literal, variables de entorno o resultados. La base de cualquier script.',ex:[['echo "Hola, $USER"','interpolación de variables'],['echo $PATH','muestra una variable de entorno'],['echo "fin" >> log.txt','añade una línea al final']],t:'Con > sobrescribes el archivo; con >> añades sin borrar lo anterior.'},
+{n:'date',s:'Muestra o formatea fecha y hora',syn:'date [+formato]',d:'Consulta la fecha del sistema o imprímela en el formato que necesites mediante secuencias con %.',ex:[['date','fecha y hora actuales'],['date +%Y-%m-%d','solo fecha: 2026-12-03'],['date -d "mañana"','calcula fechas relativas']],t:'date +%s da el timestamp Unix, útil en scripts y nombres de archivo.'},
+{n:'man',s:'El manual de cada comando',syn:'man [sección] comando',d:'Abre la página de manual de cualquier orden. La documentación oficial vive aquí, organizada en secciones numeradas.',ex:[['man ls','manual de ls'],['man 5 passwd','el formato del archivo, no el comando'],['man -k "compress"','busca manuales por palabra clave (apropos)']],t:'Dentro de man: / busca, n salta al siguiente resultado, q sale.'},
+{n:'whoami',s:'¿Quién soy? El usuario actual',syn:'whoami',d:'Imprime el nombre del usuario con el que estás ejecutando la shell. Simple y salvavidas tras muchos sudo -i.',ex:[['whoami','imprime p. ej. ana'],['echo "Soy $(whoami)"','útil dentro de scripts']],t:'id te da la foto completa: UID, GID y todos tus grupos.'},
+{n:'history',s:'Historial de comandos ejecutados',syn:'history [n]',d:'Lista los comandos que has escrito, numerados. Puedes repetir cualquiera por su número o buscar en el pasado.',ex:[['history','todo el historial'],['history 20','solo los últimos 20'],['!42','repite la entrada número 42']],t:'Ctrl+R abre la búsqueda inversa: escribe parte del comando y aparecerá.'},
+{n:'sudo',s:'Ejecuta con privilegios de superusuario',syn:'sudo [-i|-l] comando',d:'Ejecuta una orden como root (u otro usuario) sin salir de tu sesión. El guardián de la administración del sistema.',ex:[['sudo apt update','ejecuta como root'],['sudo -i','shell de root completa'],['sudo -l','qué tienes permitido hacer']],t:'Con gran poder… cada sudo queda registrado en los logs de auditoría.'}
 ]},
-{id:'i',t:'Intermedios',d:'Filtrar, buscar, permisos, procesos y archivos comprimidos.',c:[
-['grep','Busca texto dentro de archivos o salidas.',[['grep -i error /var/log/syslog','Sin distinguir mayúsculas'],['grep -rn "TODO" ./src','Recursivo, con número de línea'],['ps aux | grep nginx','Filtra la salida de otro comando']]],
-['find','Localiza archivos por nombre, tipo, tamaño o fecha.',[['find /etc -name "*.conf"',''],['find ~ -type f -size +100M','Archivos de más de 100 MB'],['find . -mtime -1','Modificados en las últimas 24 h']]],
-['chmod','Cambia permisos (r=4, w=2, x=1).',[['chmod +x script.sh','Hacerlo ejecutable'],['chmod 644 notas.txt','Dueño lee/escribe, resto solo lee'],['chmod -R u+rwX,go-w web/','Recursivo y simbólico']]],
-['chown','Cambia dueño y grupo.',[['sudo chown ana archivo.txt',''],['sudo chown ana:devs proyecto.txt','Dueño y grupo'],['sudo chown -R www-data:www-data /var/www','Recursivo']]],
-['tar','Empaqueta y comprime.',[['tar -czf copia.tar.gz carpeta/','Crear .tar.gz'],['tar -xzf copia.tar.gz','Extraer'],['tar -tf copia.tar.gz','Listar sin extraer']]],
-['head / tail','Primeras o últimas líneas de un archivo.',[['head -n 20 datos.csv',''],['tail -n 50 /var/log/syslog',''],['tail -f /var/log/syslog','Sigue el archivo en vivo (Ctrl+C para salir)']]],
-['sort, uniq, wc','Ordenar, quitar duplicados y contar.',[['sort -n numeros.txt','Orden numérico'],['sort ips.txt | uniq -c | sort -nr','Frecuencia de cada línea'],['wc -l archivo.txt','Cuenta líneas']]],
-['ps, kill','Ver y terminar procesos.',[['ps aux','Todos los procesos'],['kill 1234','Pide terminar al PID 1234 (SIGTERM)'],['pkill -9 firefox','Forzar cierre por nombre']]],
-['df, du','Espacio en discos y directorios.',[['df -h','Uso por sistema de archivos'],['du -sh ~/Descargas','Tamaño total de una carpeta'],['du -h --max-depth=1 / | sort -h','Qué ocupa más']]],
-['ln','Crea enlaces.',[['ln -s /var/www/html web','Enlace simbólico'],['ln original.txt duro.txt','Enlace duro'],['ls -l web','Comprueba hacia dónde apunta']]]
+{id:'inter',lvl:'Intermedio',path:'~/intermedio',desc:'Nivel 2 — Texto, procesos, permisos y administración cotidiana del sistema.',items:[
+{n:'grep',s:'Busca patrones dentro de texto',syn:'grep [-rniE] patrón [archivo]',d:'Filtra líneas que coinciden con un patrón. Combinado con tuberías es la herramienta de análisis más versátil de Linux.',ex:[['grep "error" registro.log','líneas con "error"'],['grep -rn "TODO" .','recursivo, con nombre de archivo y número de línea'],['ps aux | grep nginx','filtra la salida de otro comando']],t:'Añade -E para regex extendidas y -v para invertir la coincidencia.'},
+{n:'find',s:'Busca archivos en el árbol de directorios',syn:'find ruta [expresión]',d:'Localiza archivos por nombre, tamaño, fecha, permisos o propietario, y puede ejecutar acciones sobre ellos.',ex:[['find /etc -name "*.conf"','busca por nombre (con comodines)'],['find . -size +100M','archivos de más de 100 MB'],['find . -name "*.tmp" -delete','busca y borra en un paso']],t:'-exec comando {} \\; ejecuta cualquier cosa sobre cada resultado.'},
+{n:'locate',s:'Búsqueda ultrarrápida por índice',syn:'locate patrón',d:'Busca nombres de archivo en una base de datos precompilada: instantáneo, aunque puede no ver archivos creados hoy.',ex:[['locate informe.pdf','búsqueda instantánea en todo el disco'],['sudo updatedb','reconstruye el índice manualmente']],t:'El índice se actualiza a diario; usa find si necesitas datos al segundo.'},
+{n:'chmod',s:'Cambia los permisos de archivos',syn:'chmod [modo] archivo',d:'Define quién puede leer (r), escribir (w) o ejecutar (x) un archivo: propietario (u), grupo (g) y resto (o).',ex:[['chmod 755 script.sh','rwxr-xr-x: ejecutable típico'],['chmod u+x programa','da ejecución solo al dueño'],['chmod -R g+w proyecto/','recursivo sobre una carpeta']],t:'Regla mnemotécnica: r=4, w=2, x=1. 644 = rw-r--r--.'},
+{n:'chown',s:'Cambia propietario y grupo',syn:'chown [-R] usuario[:grupo] archivo',d:'Reasigna la propiedad de archivos y directorios. Casi siempre requiere sudo, porque solo root puede regalar archivos ajenos.',ex:[['sudo chown ana:dev app.conf','nueva dueña y nuevo grupo'],['sudo chown -R www-data:www-data /var/www','web servida por el usuario correcto']],t:'--reference=copia-de permite clonar la propiedad de otro archivo.'},
+{n:'tar',s:'Empaqueta y comprime (tarballs)',syn:'tar -c|-x|-t [zjJ] archivo rutas',d:'Agrupa muchos archivos en uno solo y, opcionalmente, los comprime. El formato universal de distribución en Linux.',ex:[['tar -czvf backup.tar.gz /home/ana','crea (.gz) con detalle'],['tar -xzvf backup.tar.gz','extrae el archivo'],['tar -tvf backup.tar','lista el contenido sin extraer']],t:'Memoriza: c=crear, x=extraer, t=listar; z=gzip, j=bzip2, J=xz.'},
+{n:'gzip',s:'Comprime y descomprime archivos .gz',syn:'gzip [-kdl] archivo',d:'Compresión clásica de un solo archivo. Reduce logs y textos enormemente; sustituye el original salvo que pidas lo contrario.',ex:[['gzip registro.log','comprime y borra el original'],['gunzip registro.log.gz','lo restaura'],['gzip -k archivo','conserva también el original']],t:'zcat archivo.gz muestra el contenido sin descomprimirlo en disco.'},
+{n:'zip',alt:'/ unzip',s:'Archivos .zip compatibles con todo',syn:'zip [-r] archivo.zip rutas · unzip archivo.zip',d:'El formato de compresión más universal, práctico para intercambiar con Windows y macOS. unzip es su pareja de baile.',ex:[['zip -r proyecto.zip proyecto/','comprime una carpeta entera'],['unzip proyecto.zip -d /tmp/','extrae a un destino concreto'],['unzip -l archivo.zip','lista sin extraer']],t:'zip -e cifra el contenido con contraseña.'},
+{n:'head',s:'Muestra las primeras líneas',syn:'head [-n N | -c N] archivo',d:'Imprime el inicio de un archivo: perfecto para echar un vistazo a CSVs, logs y cabeceras sin abrir un editor.',ex:[['head -n 20 access.log','las primeras 20 líneas'],['head -c 100 binario.dat','los primeros 100 bytes']],t:'Por defecto muestra 10 líneas; con varios archivos imprime cabeceras.'},
+{n:'tail',s:'Muestra el final; -f lo sigue en vivo',syn:'tail [-n N] [-f] archivo',d:'Imprime las últimas líneas de un archivo y, con -f, se queda vigilando lo que se añada: el visor de logs por excelencia.',ex:[['tail -f /var/log/syslog','sigue el log en tiempo real'],['tail -n 50 errores.log','las últimas 50 líneas'],['tail -F app.log','sigue incluso si el archivo rota']],t:'Ctrl+C detiene el seguimiento. -f es adictivo en producción.'},
+{n:'less',s:'Visor paginado de archivos',syn:'less [+F] archivo',d:'Navega archivos grandes hacia adelante y atrás sin cargarlos enteros. "Less is more": supera al antiguo more.',ex:[['less enorme.log','navega con flechas, avanza con espacio'],['less +F vigilante.log','como tail -f; pulsa F para volver a seguir']],t:'Dentro: /busca, g va al inicio, G al final, q sale.'},
+{n:'wc',s:'Cuenta líneas, palabras y bytes',syn:'wc [-lwc] [archivo]',d:'Word count: cuenta líneas (-l), palabras (-w) y bytes (-c). Imprescindible para medir la salida de otros comandos.',ex:[['wc -l *.c','líneas de cada archivo C'],['ps aux | wc -l','¿cuántos procesos hay?'],['wc -c archivo','tamaño en bytes']],t:'wc -l es el "contador universal" de cualquier tubería.'},
+{n:'sort',s:'Ordena líneas de texto',syn:'sort [-nru] [-k campo] archivo',d:'Ordena alfabética o numéricamente. Con -k eliges el campo y con -t el separador: una base de datos improvisada.',ex:[['sort nombres.txt','orden alfabético'],['sort -t: -k3 -n /etc/passwd','por UID (campo 3, numérico)'],['du -h | sort -rh | head -5','los 5 directorios más grandes']],t:'-u elimina duplicados durante el ordenado.'},
+{n:'uniq',s:'Elimina duplicados consecutivos',syn:'uniq [-c] archivo',d:'Colapsa líneas repetidas contiguas. Como solo ve adyacentes, casi siempre trabaja después de sort.',ex:[['sort datos.txt | uniq','lista sin repetidos'],['sort access.log | uniq -c | sort -rn','ranking de líneas repetidas']],t:'uniq -c cuenta cuántas veces aparece cada línea: análisis instantáneo.'},
+{n:'cut',s:'Extrae columnas de texto',syn:'cut -d sep -f campos archivo',d:'Recorta campos (-f) de cada línea usando un delimitador (-d) o posiciones de caracteres (-c). Cirugía de CSVs.',ex:[['cut -d: -f1 /etc/passwd','solo los nombres de usuario'],['echo $PATH | cut -d: -f3','el tercer elemento del PATH']],t:'Para separadores irregulares (espacios/tabuladores) awk suele ser mejor.'},
+{n:'paste',s:'Une archivos en columnas',syn:'paste [-d sep] [-s] archivo1 archivo2',d:'El opuesto de cut: pega archivos lado a lado, línea a línea, formando columnas separadas por tabulador.',ex:[['paste nombres.txt notas.txt','dos archivos en dos columnas'],['paste -sd, lista.txt','colapsa todo en una línea con comas']],t:'paste - - lee de dos en dos: convierte filas en pares.'},
+{n:'awk',s:'Procesa texto columna a columna',syn:"awk [-F sep] 'programa' archivo",d:'Un lenguaje completo para manipular datos tabulares: divide cada línea en campos $1, $2… y permite filtrar, calcular y formatear.',ex:[["awk '{print $1}' archivo",'imprime la 1ª columna'],["awk -F: '$3 >= 1000 {print $1}' /etc/passwd",'usuarios con UID ≥ 1000'],["awk '{s+=$3} END {print s}'",'suma la columna 3']],t:'$NF es el último campo; NR es el número de línea.'},
+{n:'sed',s:'Editor de flujo: sustituye texto',syn:"sed 's/antiguo/nuevo/[g]' archivo",d:'Transforma texto línea a línea sin abrir un editor: sustituciones, borrados e inserciones, incluso sobre los propios archivos.',ex:[["sed 's/foo/bar/g' config.txt",'sustituye todas las apariciones'],["sed -i 's/v1/v2/g' *.conf",'edita los archivos en el sitio'],["sed -n '10,20p' log.txt",'imprime solo las líneas 10 a 20']],t:'-i edita de verdad: mejor sed -i.bak para guardar copia de seguridad.'},
+{n:'tr',s:'Traduce o borra caracteres',syn:'tr [opciones] conjunto1 [conjunto2]',d:'Transforma caracteres uno a uno: mayúsculas, eliminación de saltos, compresión de espacios. Lee siempre de stdin.',ex:[["echo \"hola\" | tr 'a-z' 'A-Z'",'convierte a mayúsculas'],["tr -d '\\r' < win.txt > unix.txt",'quita retornos de carro de Windows'],['tr -s " " < texto','comprime espacios repetidos']],t:'tr no acepta archivos como argumento: usa redirección o tuberías.'},
+{n:'xargs',s:'Convierte stdin en argumentos',syn:'comando | xargs [-0|-n N|-I{}] otro',d:'Toma líneas de la entrada estándar y las convierte en argumentos de otro comando: el pegamento perfecto para find y tuberías.',ex:[['find . -name "*.tmp" -print0 | xargs -0 rm','borrado seguro con espacios'],['cat urls.txt | xargs -n 1 wget','descarga una URL por llamada'],['cat hosts.txt | xargs -I{} ping -c1 {}','repite el comando por cada línea']],t:'-P 4 ejecuta hasta 4 procesos en paralelo.'},
+{n:'ln',s:'Crea enlaces duros y simbólicos',syn:'ln [-s] objetivo enlace',d:'Crea accesos a archivos: el enlace duro comparte datos reales; el simbólico (-s) es un acceso directo que apunta al nombre.',ex:[['ln -s /usr/bin/python3 ~/bin/python','acceso directo (symlink)'],['ln datos.txt datos2.txt','enlace duro: mismo contenido físico']],t:'ls -l muestra los enlaces simbólicos con -> hacia su destino.'},
+{n:'ps',s:'Fotografía de los procesos activos',syn:'ps [-aux|-ef]',d:'Lista los procesos en ejecución con su PID, usuario, CPU y memoria. El primer paso para diagnosticar cualquier cosa.',ex:[['ps aux | grep nginx','busca un proceso concreto'],['ps -ef --forest','árbol de procesos con padres'],['ps -p 1234 -o pid,cmd,%mem','detalle de un solo PID']],t:'El PID que veas aquí es el que luego matas con kill.'},
+{n:'top',s:'Monitor de procesos en tiempo real',syn:'top [-p PID]',d:'Panel vivo de procesos, CPU y memoria, ordenado por consumo. También htop o btop si los tienes instalados.',ex:[['top','vista interactiva'],['top -p 1234','vigila solo un proceso']],t:'Teclas útiles: M ordena por memoria, P por CPU, k mata un proceso, q sale.'},
+{n:'kill',s:'Envía señales a procesos',syn:'kill [-SEÑAL] PID',d:'No "mata" por defecto: envía señales. TERM (15) pide salir educadamente; KILL (9) es la ejecución inmediata e inapelable.',ex:[['kill 4521','TERM: pide terminar'],['kill -9 4521','KILL: termina ya'],['kill -HUP $(cat nginx.pid)','recarga configuración sin parar']],t:'pkill -f nombre y killall nombre matan por nombre en vez de por PID.'},
+{n:'df',s:'Uso de disco por sistema de archivos',syn:'df [-h] [ruta]',d:'Disk free: muestra el tamaño, uso y espacio disponible de cada partición montada.',ex:[['df -h','resumen legible de todos los montajes'],['df -h /home','solo el sistema que contiene /home'],['df -i','uso de inodes en lugar de bytes']],t:'Si df dice que hay espacio pero no puedes escribir, revisa los inodes.'},
+{n:'du',s:'Cuánto ocupa cada archivo o carpeta',syn:'du [-sh] [--max-depth=N] ruta',d:'Disk usage: suma el espacio consumido por directorios. La respuesta a "¿qué me está llenando el disco?".',ex:[['du -sh *','tamaño total de cada elemento'],['du -h --max-depth=1 /var','desglose del primer nivel'],['du -a | sort -rn | head','los archivos más grandes']],t:'-s da el total sin desglose; combínalo con sort -rh para rankings.'},
+{n:'free',s:'Estado de la memoria RAM y swap',syn:'free [-h] [-s N]',d:'Muestra memoria total, usada, libre y disponible, además del intercambio. Lectura obligatoria cuando el sistema va lento.',ex:[['free -h','resumen legible'],['free -s 2','se refresca cada 2 segundos']],t:'Fíjate en "disponible": Linux usa RAM libre como caché, eso no es un problema.'},
+{n:'mount',s:'Monta sistemas de archivos',syn:'mount [-o opciones] dispositivo punto',d:'Hace accesible un disco, partición o imagen ISO en un directorio (punto de montaje). Sin montar, el dispositivo no existe para ti.',ex:[['sudo mount /dev/sdb1 /mnt','monta una partición USB'],['mount | column -t','lista lo que está montado'],['sudo umount /mnt','desmonta antes de desconectar']],t:'/etc/fstab define los montajes automáticos al arrancar.'},
+{n:'useradd',s:'Crea cuentas de usuario',syn:'sudo useradd [-m] [-s shell] [-G grupos] nombre',d:'Añade un usuario al sistema: crea su entrada, su grupo y (con -m) su directorio personal.',ex:[['sudo useradd -m -s /bin/bash maria','usuaria completa con home y bash'],['sudo useradd -G sudo,docker dev','con grupos suplementarios']],t:'Después asigna contraseña con sudo passwd maria. userdel -r borra también el home.'},
+{n:'crontab',s:'Programa tareas periódicas',syn:'crontab [-e|-l|-r]',d:'Gestiona tu tabla cron: tareas que el sistema ejecuta solo, al minuto, hora, día o mes que indiques.',ex:[['crontab -e','edita tus tareas programadas'],['crontab -l','las muestra'],['0 3 * * * /usr/local/bin/backup.sh','cada día a las 03:00']],t:'Formato: min hora día mes día-semana. Usa rutas absolutas en tus scripts.'}
 ]},
-{id:'a',t:'Avanzados',d:'Automatizar, procesar datos, depurar y administrar a fondo.',c:[
-['sed','Edita texto en flujo con expresiones regulares.',[['sed "s/viejo/nuevo/g" a.txt','Sustituye en pantalla'],['sed -i.bak "s/80/8080/" app.conf','Edita en el archivo y deja copia .bak'],['sed -n "10,20p" log.txt','Imprime solo las líneas 10 a 20']]],
-['awk','Procesa columnas y aplica lógica por línea.',[['awk \'{print $1,$3}\' datos.txt','Columnas 1 y 3'],['awk -F: \'{print $1}\' /etc/passwd','Separador personalizado'],['awk \'{s+=$2} END{print s}\' ventas.txt','Suma de una columna']]],
-['xargs','Convierte la entrada en argumentos de otro comando.',[['find . -name "*.tmp" | xargs rm',''],['find . -print0 | xargs -0 ls -l','Seguro con espacios en nombres'],['cat urls.txt | xargs -P4 -n1 curl -O','4 descargas en paralelo']]],
-['rsync','Sincroniza directorios, local o por SSH, solo lo que cambió.',[['rsync -av origen/ destino/',''],['rsync -avz --delete web/ user@srv:/var/www/','Remoto, comprimido y espejo exacto'],['rsync -avn origen/ destino/','-n simula sin copiar']]],
-['crontab','Programa tareas periódicas.',[['crontab -e','Edita tus tareas'],['0 3 * * * /opt/backup.sh','Cada día a las 3:00 (línea del crontab)'],['crontab -l','Lista tus tareas']]],
-['journalctl','Consulta los registros de systemd.',[['journalctl -u nginx --since today','Un servicio, desde hoy'],['journalctl -p err -b','Errores del arranque actual'],['journalctl -f','Seguimiento en vivo']]],
-['lsof','Muestra archivos y puertos abiertos por procesos.',[['sudo lsof -i :80','Quién usa el puerto 80'],['lsof -u ana','Archivos abiertos por un usuario'],['lsof +D /mnt/datos','Qué impide desmontar un directorio']]],
-['strace','Traza las llamadas al sistema de un proceso.',[['strace -f -o traza.txt ./programa','Registra en un archivo'],['sudo strace -p 1234','Se engancha a un proceso en marcha'],['strace -e trace=openat cat /etc/hosts','Solo apertura de archivos']]],
-['tmux','Sesiones de terminal persistentes.',[['tmux new -s trabajo','Nueva sesión'],['tmux ls','Lista sesiones (Ctrl+b d para salir sin cerrar)'],['tmux attach -t trabajo','Vuelve a la sesión']]]
-]},
-{id:'r',t:'Anexo: red y sistema',d:'Administración de red, servicios, paquetes, usuarios y discos.',c:[
-['ip','Interfaces, direcciones y rutas (sustituye a ifconfig).',[['ip -br a','Resumen de interfaces y IPs'],['ip route','Tabla de rutas y puerta de enlace'],['sudo ip link set eth0 up','Activa una interfaz']]],
-['ss','Conexiones y puertos en escucha (sustituye a netstat).',[['ss -tulpn','Puertos TCP/UDP escuchando y su proceso'],['ss -t state established','Conexiones TCP activas'],['ss -tn dst :443','Conexiones hacia el puerto 443']]],
-['ping','Comprueba conectividad.',[['ping -c 4 1.1.1.1','4 paquetes a una IP'],['ping -c 4 debian.org','Prueba también la resolución DNS'],['ping -c 3 -s 1400 servidor','Tamaño de paquete personalizado']]],
-['curl','Transfiere datos por HTTP, FTP y más.',[['curl -I https://ejemplo.com','Solo cabeceras'],['curl -O https://ejemplo.com/a.zip','Descarga con su nombre'],['curl -X POST -d "a=1" https://api.test/x','Petición POST']]],
-['ssh','Acceso remoto seguro.',[['ssh ana@192.168.1.10',''],['ssh-keygen -t ed25519 && ssh-copy-id ana@srv','Acceso con clave'],['ssh -L 8080:localhost:80 ana@srv','Túnel local']]],
-['dig','Consultas DNS.',[['dig ejemplo.com +short','Solo la IP'],['dig MX ejemplo.com','Registros de correo'],['dig @8.8.8.8 ejemplo.com','Pregunta a un DNS concreto']]],
-['systemctl','Gestiona servicios con systemd.',[['sudo systemctl status nginx','Estado'],['sudo systemctl enable --now nginx','Inicia y activa en el arranque'],['systemctl list-units --failed','Servicios que han fallado']]],
-['apt / dnf','Gestión de paquetes.',[['sudo apt update && sudo apt upgrade','Debian/Ubuntu: actualizar','Debian/Ubuntu'],['sudo dnf install httpd','Fedora/RHEL: instalar','Fedora/RHEL'],['apt search nginx | dnf search nginx','Buscar paquetes (usa el que corresponda)']]],
-['ufw / firewall-cmd','Cortafuegos.',[['sudo ufw allow 22/tcp','Ubuntu: abrir SSH','Ubuntu'],['sudo ufw status verbose','Ubuntu: ver reglas','Ubuntu'],['sudo firewall-cmd --add-service=http --permanent && sudo firewall-cmd --reload','Fedora/RHEL: abrir HTTP','Fedora/RHEL']]],
-['useradd, passwd','Usuarios y contraseñas.',[['sudo useradd -m -s /bin/bash ana','Crea usuario con home'],['sudo passwd ana','Asigna contraseña'],['sudo usermod -aG sudo ana','Añade a sudo (en Fedora el grupo es wheel)']]],
-['lsblk, mount','Discos y particiones.',[['lsblk -f','Dispositivos y sistemas de archivos'],['sudo mount /dev/sdb1 /mnt','Monta una partición'],['free -h','Memoria RAM libre y usada']]]
+{id:'avanz',lvl:'Avanzado',path:'~/avanzado',desc:'Nivel 3 — Sistema profundo: servicios, depuración, discos, dispositivos y automatización.',items:[
+{n:'systemctl',s:'Controla los servicios de systemd',syn:'systemctl start|stop|restart|status|enable servicio',d:'El centro de mando del sistema moderno: arranca, detiene, habilita e inspecciona servicios (unidades) de systemd.',ex:[['sudo systemctl restart nginx','reinicia el servicio'],['systemctl status ssh','estado detallado con últimas líneas de log'],['sudo systemctl enable --now docker','habilita en arranque y arranca ya']],t:'enable afecta al arranque; start solo al momento presente. Son independientes.'},
+{n:'journalctl',s:'Consulta los registros de systemd',syn:'journalctl [-u unidad] [-f] [-p nivel]',d:'Todo lo que ocurre en un sistema con systemd queda en el journal: servicios, kernel y arranques, filtrables por unidad, tiempo y prioridad.',ex:[['journalctl -u ssh --since "1 hour ago"','log de un servicio reciente'],['journalctl -f','sigue el registro en vivo'],['sudo journalctl -p err -b','errores del arranque actual']],t:'-b muestra solo el boot actual; -b -1 el anterior. journalctl --disk-usage dice cuánto ocupa.'},
+{n:'chroot',s:'Ejecuta con otra raíz del sistema',syn:'sudo chroot nueva_raíz [comando]',d:'Cambia la raíz (/) visible para un proceso. Permite trabajar sobre un sistema montado desde fuera: la técnica clásica de rescate.',ex:[['sudo chroot /mnt/recovery /bin/bash','shell dentro del sistema montado']],t:'Típico: montar las particiones de un Linux que no arranca desde un Live USB y chroot para reparar el GRUB.'},
+{n:'dd',s:'Copia de bajo nivel bloque a bloque',syn:'dd if=entrada of=salida [bs=N] [count=N]',d:'Copia datos crudos, byte a byte, sin importar el sistema de archivos: imágenes de disco, USB booteables y rescate de MBR.',ex:[['sudo dd if=debian.iso of=/dev/sdb bs=4M status=progress','graba un USB de instalación'],['sudo dd if=/dev/sda of=mbr.bin bs=512 count=1','copia solo el MBR']],t:'Apodado "disk destroyer": comprueba of= dos veces. No hay confirmación ni papelera.'},
+{n:'rsync',s:'Sincronización eficiente por diferencias',syn:'rsync [-avz] [--delete] origen destino',d:'Transfiere solo lo que cambió desde la última copia: el estándar de facto para backups y réplicas, local o por SSH.',ex:[['rsync -avz /datos/ servidor:/datos/','copia incremental comprimida por SSH'],['rsync -a --delete src/ dst/','espejo exacto: borra lo que sobra']],t:'La barra final importa: src/ copia el contenido; src copia la carpeta entera dentro del destino.'},
+{n:'strace',s:'Traza las llamadas al sistema',syn:'strace [-f] [-e tipo] [-p PID | comando]',d:'Muestra cada llamada que un programa hace al kernel: archivos que abre, red, errores. La lupa definitiva para depurar.',ex:[['strace -e trace=network curl ejemplo.com','solo llamadas de red'],['sudo strace -p 1234','se engancha a un proceso en marcha'],['strace -f -o trace.log ./app','traza con hijos a un archivo']],t:'Cuando algo falla sin mensaje de error, strace suele mostrar el open() o connect() que devuelve -1.'},
+{n:'lsof',s:'Lista los archivos abiertos',syn:'lsof [-i|-p|-u] [filtros]',d:'En Linux todo es un archivo, también los sockets: lsof revela qué procesos tienen abiertos ficheros, puertos y tuberías.',ex:[['lsof -i :8080','¿quién escucha en el puerto 8080?'],['lsof -p 4521','todo lo que abre el proceso 4521'],['lsof +D /var/log','archivos abiertos en un directorio']],t:'Para saber qué proceso bloquea el desmontaje de un disco: lsof +f -- /mnt.'},
+{n:'tee',s:'Bifurca el flujo: pantalla + archivo',syn:'comando | tee [-a] archivo',d:'Como una tubería en T: deja pasar el flujo hacia adelante y a la vez lo copia a un archivo. Ideal para registrar salidas.',ex:[['ping -c 4 host | tee ping.log','ves el ping y queda guardado'],['echo "127.0.0.1 local.test" | sudo tee -a /etc/hosts','escribir en archivos de root vía tubería']],t:'-a (append) añade al final; sin él tee sobrescribe el archivo.'},
+{n:'nice',alt:'/ renice',s:'Prioridad de CPU de los procesos',syn:'nice -n valor comando · renice valor -p PID',d:'nice lanza un proceso con prioridad ajustada; renice la cambia en caliente. A mayor nice, menor prioridad.',ex:[['nice -n 19 gzip enorme.log','comprime sin robar CPU a nadie'],['sudo renice -10 -p 3321','da más prioridad a un proceso vivo']],t:'El rango va de -20 (máxima prioridad) a 19 (mínima); solo root puede bajar el nice.'},
+{n:'at',s:'Programa tareas de una sola vez',syn:'at hora · atq · atrm',d:'El complemento de cron: ejecuta un comando una única vez a la hora indicada, perfecto para trabajos puntuales.',ex:[['at 23:30','escribe el comando, Ctrl+D para guardar'],['echo "shutdown -h now" | at now + 2 hours','apagado programado'],['atq','lista trabajos pendientes'],['atrm 3','cancela el trabajo 3']],t:'Requiere el servicio atd activo: systemctl status atd.'},
+{n:'fdisk',s:'Gestiona tablas de particiones',syn:'sudo fdisk [-l] dispositivo',d:'Editor interactivo de particiones MBR: crea, borra y lista particiones. Los cambios solo se aplican al escribir (w).',ex:[['sudo fdisk -l','lista particiones de todos los discos'],['sudo fdisk /dev/sdb','menú interactivo (m = ayuda)']],t:'Para discos modernos con GPT usa gdisk o parted. Un error aquí borra datos: primero backup.'},
+{n:'lsblk',s:'Mapa de dispositivos de bloque',syn:'lsblk [-f] [-o columnas]',d:'Muestra discos, particiones y sus puntos de montaje en un árbol claro. La forma rápida de saber qué disco es cuál.',ex:[['lsblk','árbol de dispositivos'],['lsblk -f','añade sistemas de archivos y UUID'],['lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT','columnas a medida']],t:'Si dd va a /dev/sdb, confirma antes con lsblk que ese es tu USB y no el sistema.'},
+{n:'mknod',s:'Crea archivos especiales de dispositivo',syn:'sudo mknod nombre [b|c] mayor menor',d:'Crea los nodos de dispositivo (bloques o caracteres) que el kernel usa para hablar con el hardware. Cirugía fina.',ex:[['sudo mknod /dev/test b 8 16','dispositivo de bloque 8:16'],['ls -l /dev/sda','observa los números mayor:menor reales']],t:'Hoy udev crea casi todo automáticamente; mknod vive en initramfs y rescates.'},
+{n:'inotifywait',s:'Vigila cambios en el sistema de archivos',syn:'inotifywait [-m] [-r] -e eventos ruta',d:'Espera eventos del kernel (crear, modificar, borrar) sobre archivos o carpetas. La base de los scripts reactivos.',ex:[['inotifywait -m -r -e create,modify ./proyecto','vigila la carpeta de forma continua'],['inotifywait -e modify notas.txt && echo "cambió"','se dispara una vez al modificarse']],t:'Pertenece al paquete inotify-tools; combínalo en un bucle while para sincronizaciones automáticas.'},
+{n:'tmux',s:'Multiplexor de terminales persistente',syn:'tmux [new|ls|attach] [-s sesión]',d:'Crea sesiones, ventanas y paneles que sobreviven a los cierres de conexión. Trabajas en el servidor aunque tu SSH se caiga.',ex:[['tmux new -s trabajo','crea la sesión "trabajo"'],['Ctrl+b d','separa la sesión (detach)'],['tmux attach -t trabajo','vuelves exactamente donde estabas'],['tmux ls','lista sesiones activas']],t:'screen es su veterano equivalente; en servidores remotos, tmux debería ser tu primera orden tras el login.'}
 ]}
 ];
-const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-let cur='b';
-function card(c){return `<details><summary><b>${esc(c[0])}</b><span>${esc(c[1])}</span></summary><div class="in"><p>${esc(c[1])}</p>${c[2].map(e=>`${e[2]?`<span class="tag">${e[2]}</span>`:''}<div class="ex"><code>${esc(e[0])}</code><button data-c="${esc(e[0]).replace(/"/g,'&quot;')}" aria-label="Copiar">Copiar</button></div>${e[1]?`<p class="n">${esc(e[1])}</p>`:''}`).join('')}</div></details>`}
-function render(){
-const q=$('#q').value.trim().toLowerCase();
-$('#tabs').innerHTML=D.map(l=>`<button role="tab" data-l="${l.id}" aria-selected="${!q&&l.id==cur}">${l.t}</button>`).join('');
-let h='';
-if(q){D.forEach(l=>{const m=l.c.filter(c=>(c[0]+c[1]+c[2].map(e=>e[0]+e[1]).join(' ')).toLowerCase().includes(q));if(m.length)h+=`<h2 class="lv">${l.t}</h2>`+m.map(card).join('')});if(!h)h='<p class="empty">Sin resultados. Prueba con otra palabra.</p>'}
-else{const l=D.find(x=>x.id==cur);h=`<p class="lv">${l.d}</p>`+(l.id=='b'?'<p class="tip">Consejo: pulsa Tab para autocompletar y la flecha arriba para repetir comandos.</p>':'')+(l.id=='r'?'<p class="tip">Los nombres de interfaces, paquetes y servicios cambian según el equipo: confírmalos con «ip -br a» o «systemctl list-units».</p>':'')+l.c.map(card).join('')}
-$('#out').innerHTML=h}
-document.addEventListener('click',e=>{const t=e.target;
-if(t.dataset.l){cur=t.dataset.l;$('#q').value='';render();scrollTo(0,0)}
-if(t.dataset.c){try{navigator.clipboard.writeText(t.dataset.c).then(()=>{t.textContent='Copiado';setTimeout(()=>t.textContent='Copiar',1200)})}catch(x){}}});
-$('#q').addEventListener('input',render);
-render();
+
+const ANEXO={titulo:'ANEXO — REDES & SEGURIDAD',desc:'Fuera del temario de 60: diagnóstico de red, auditoría y defensa del sistema.',cats:[
+{id:'red',lvl:'Anexo · Red',path:'~/anexo/red',desc:'Diagnóstico y configuración de interfaces, rutas y DNS.',items:[
+{n:'ping',s:'Comprueba conectividad con ICMP',syn:'ping [-c N] [-i seg] host',d:'Envía ecos ICMP y mide si el destino responde, con cuánto tarda y si se pierden paquetes. El "¿hay vida ahí fuera?" de las redes.',ex:[['ping -c 4 8.8.8.8','cuatro ecos a una IP'],['ping -c 3 -i 0.5 localhost','prueba rápida de la pila local']],t:'Si ping a 8.8.8.8 funciona pero no un nombre, el problema es DNS.'},
+{n:'ip',s:'Configura interfaces, rutas y direcciones',syn:'ip [a|r|n] [show|add|del...]',d:'La navaja moderna de red: sustituye a ifconfig, route y arp. Gestiona direcciones, rutas, vecinos y túneles.',ex:[['ip a','interfaces y sus IPs'],['ip route','tabla de rutas (default vía…)'],['sudo ip addr add 10.0.0.5/24 dev eth0','asigna IP manualmente']],t:'Los cambios no sobreviven al reinicio: se fijan en Netplan, NetworkManager o /etc/network.'},
+{n:'ss',s:'Sockets abiertos y conexiones',syn:'ss [-tulnp] [-s]',d:'Muestra qué puertos escuchan y qué conexiones hay establecidas, con sus procesos. Rápido y moderno.',ex:[['ss -tulnp','todos los puertos en escucha y su proceso'],['ss -s','resumen estadístico'],['ss state established "( dport = :443 )"','conexiones HTTPS activas']],t:'Es el reemplazo directo de netstat; -p requiere privilegios para ver procesos ajenos.'},
+{n:'traceroute',s:'El camino que siguen tus paquetes',syn:'traceroute [-n] host',d:'Muestra cada salto (router) entre tu máquina y el destino con su latencia. Detecta dónde se atasca la conexión.',ex:[['traceroute example.com','ruta completa con saltos'],['traceroute -n 1.1.1.1','sin resolver nombres: más rápido']],t:'Si un salto muestra *, puede simplemente bloquear ICMP sin ser un fallo.'},
+{n:'dig',s:'Consultas DNS detalladas',syn:'dig [@servidor] [tipo] dominio [+short]',d:'La herramienta de diagnóstico DNS por excelencia: pregunta registros A, AAAA, MX, TXT… y muestra la respuesta completa.',ex:[['dig example.com','registro A con detalles'],['dig MX example.com','servidores de correo'],['dig @1.1.1.1 +short example.com','solo la IP, consultando a Cloudflare']],t:'+trace sigue la cadena completa de servidores DNS desde la raíz.'},
+{n:'nslookup',s:'Consulta DNS clásica e interactiva',syn:'nslookup dominio [servidor]',d:'El consultor DNS veterano, presente hasta en sistemas mínimos. Resuelve nombres y permite modo interactivo.',ex:[['nslookup example.com','resolución básica'],['nslookup -type=TXT example.com','registros TXT (SPF, verificaciones…)']],t:'dig da más información; nslookup gana en disponibilidad universal.'},
+{n:'netstat',s:'Conexiones y estadísticas (clásico)',syn:'netstat [-tulnp] [-r]',d:'El visor tradicional de puertos, conexiones y rutas. Todavía omnipresente en guías y sistemas antiguos.',ex:[['netstat -tulpn','puertos en escucha con procesos'],['netstat -r','tabla de rutas'],['netstat -i','estadísticas por interfaz']],t:'Marcado como obsoleto: en sistemas modernos prefiere ss e ip.'},
+{n:'nmcli',s:'Controla NetworkManager desde la CLI',syn:'nmcli [device|connection] acción',d:'Gestiona redes cableadas y Wi-Fi sin interfaz gráfica: conecta, crea perfiles y consulta estado. Vital en servidores.',ex:[['nmcli device wifi list','redes Wi-Fi visibles'],['nmcli con add type wifi con-name Casa ssid MiRed wifi-sec.key_pass "clave123"','crea perfil Wi-Fi'],['nmcli con up Casa','se conecta']],t:'nmcli general status te dice de un vistazo si hay conectividad.'},
+{n:'hostnamectl',s:'Nombre y datos del equipo',syn:'hostnamectl [set-hostname nombre]',d:'Consulta o cambia el hostname y muestra información del sistema (chasis, SO, kernel) en máquinas con systemd.',ex:[['hostnamectl','ficha completa del equipo'],['sudo hostnamectl set-hostname servidor01','renombra la máquina']],t:'El cambio aplica de inmediato; también queda en /etc/hostname.'},
+{n:'arp',s:'Tabla ARP: IP ↔ MAC',syn:'arp [-a] [-d IP]',d:'Muestra la correspondencia entre direcciones IP y MAC de tu red local, aprendida por el protocolo ARP.',ex:[['arp -a','vecinos conocidos con su MAC'],['sudo arp -d 192.168.1.50','borra una entrada (p. ej. envenenada)']],t:'El equivalente moderno es ip neigh show.'}
+]},
+{id:'segred',lvl:'Anexo · Seg. de redes',path:'~/anexo/seg-red',desc:'Auditoría, captura de tráfico y cortafuegos. Úsalos solo en redes propias o autorizadas.',items:[
+{n:'nmap',s:'Escáner de puertos y servicios',syn:'nmap [-sV|-O|-p] objetivo',d:'Descubre hosts y puertos abiertos, identifica servicios y versiones. La herramienta reina de la auditoría de red.',ex:[['nmap -sV 192.168.1.10','servicios con versión en un host'],['sudo nmap -O -p- 192.168.1.10','SO y todos los puertos (requiere root)'],['nmap -sn 192.168.1.0/24','solo descubre quién está vivo']],t:'Escanea únicamente tu propia red o sistemas con autorización expresa.'},
+{n:'tcpdump',s:'Captura paquetes en el cable',syn:'sudo tcpdump [-i iface] [filtros] [-w archivo]',d:'Analizador de paquetes por línea de comandos: captura tráfico en vivo con filtros potentes (host, port, protocolo).',ex:[['sudo tcpdump -i eth0 port 80','HTTP en la interfaz eth0'],['sudo tcpdump -w captura.pcap','guarda para analizar después'],['tcpdump -r captura.pcap port 443','relee la captura con filtro']],t:'Los .pcap se abren en Wireshark: captura en el servidor, analiza en tu escritorio.'},
+{n:'iptables',s:'Firewall clásico del kernel (Netfilter)',syn:'sudo iptables [-A|-I] CADENA regla -j ACCIÓN',d:'Define reglas de filtrado y NAT paquete a paquete en las cadenas INPUT, OUTPUT y FORWARD. El cortafuegos de toda la vida.',ex:[['sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT','permite SSH'],['sudo iptables -A INPUT -j DROP','por defecto, deniega el resto'],['sudo iptables -L -v -n','lista reglas con contadores']],t:'Las reglas se pierden al reiniciar: guárdalas con iptables-save o migra a nftables.'},
+{n:'ufw',s:'Cortafuegos simplificado (Ubuntu)',syn:'sudo ufw allow|deny|status|enable',d:'Uncomplicated Firewall: interfaz amable sobre iptables/nftables para reglas habituales sin pelearte con la sintaxis.',ex:[['sudo ufw allow ssh','abre el puerto 22 por nombre'],['sudo ufw allow 80/tcp','abre HTTP'],['sudo ufw enable','activa el cortafuegos'],['sudo ufw status verbose','estado y reglas activas']],t:'Orden correcto: primero allow ssh, luego enable, o te puedes dejar fuera en remoto.'},
+{n:'nc',alt:'(netcat)',s:'La navaja suiza de TCP/UDP',syn:'nc [-l|-z|-v] host puerto',d:'Lee y escribe datos crudos por red. Sirve para probar puertos, transferir archivos y depurar protocolos a mano.',ex:[['nc -zv host 22','¿el puerto 22 está abierto?'],['nc -lvnp 4444','escucha en un puerto (servidor)'],['nc 10.0.0.5 4444','se conecta y envía texto']],t:'Nunca expongas un listener con capacidad de shell a Internet: es una puerta trasera instantánea.'},
+{n:'openssl',s:'Criptografía: TLS, certificados y hashes',syn:'openssl req|s_client|dgst|x509 ...',d:'Suite criptográfica universal: genera certificados, inspecciona TLS de servidores remotos y calcula resúmenes.',ex:[['openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -days 365 -nodes','certificado autofirmado'],['openssl s_client -connect sitio.com:443','inspecciona el certificado del servidor'],['openssl dgst -sha256 archivo','hash SHA-256']],t:'Con openssl x509 -in cert.pem -text -noout desgranas cualquier certificado.'},
+{n:'tshark',s:'Wireshark en la terminal',syn:'tshark [-i iface] [-r pcap] [-Y filtro]',d:'Captura y analiza paquetes con toda la potencia de Wireshark pero sin interfaz: ideal en servidores.',ex:[['sudo tshark -i eth0 -c 50','captura 50 paquetes en vivo'],['tshark -r captura.pcap -Y "http.request"','filtra peticiones HTTP de una captura']],t:'Los filtros de visualización (-Y) usan la misma sintaxis que Wireshark.'},
+{n:'ssh-keygen',s:'Genera y gestiona claves SSH',syn:'ssh-keygen [-t tipo] [-f archivo] [-R host]',d:'Crea pares de claves para autenticación sin contraseña, más segura que cualquier password.',ex:[['ssh-keygen -t ed25519 -C "ana@portatil"','genera el par recomendado'],['ssh-keygen -lf id_ed25519.pub','huella de la clave pública'],['ssh-keygen -R servidor','olvida una clave de known_hosts']],t:'ed25519 es el estándar actual: más corto, rápido y seguro que RSA. La clave privada jamás sale de tu máquina.'}
+]},
+{id:'segsys',lvl:'Anexo · Seg. del sistema',path:'~/anexo/seg-sistema',desc:'Cuentas, integridad, cifrado y trazabilidad: endurece y vigila el propio Linux.',items:[
+{n:'passwd',s:'Cambia y bloquea contraseñas',syn:'passwd [usuario] [-l|-u|-e]',d:'Gestiona contraseñas de cuentas: cambio propio, forzado por el admin y bloqueo de cuentas comprometidas.',ex:[['passwd','cambia tu propia contraseña'],['sudo passwd maria','el admin fija la de otra cuenta'],['sudo passwd -l usuario','bloquea la cuenta (lock)']],t:'passwd -e caduca la contraseña: forzará cambio en el próximo login.'},
+{n:'chage',s:'Política de caducidad de contraseñas',syn:'sudo chage [-M|-m|-W] días usuario',d:'Controla el ciclo de vida de las contraseñas: máximo de días, mínimo entre cambios y avisos previos.',ex:[['chage -l usuario','muestra la política actual'],['sudo chage -M 90 maria','caduca a los 90 días'],['sudo chage -d 0 maria','obliga a cambiarla en el próximo acceso']],t:'-W 7 avisa una semana antes de la caducidad.'},
+{n:'fail2ban-client',s:'Estado del cazador de bruteforce',syn:'sudo fail2ban-client status [cárcel]',d:'fail2ban vigila logs y banea IPs que fallan demasiadas veces; su cliente muestra cárceles, baneos y permite deshacerlos.',ex:[['sudo fail2ban-client status','cárceles activas'],['sudo fail2ban-client status sshd','baneados por SSH'],['sudo fail2ban-client set sshd unbanip 1.2.3.4','libera una IP']],t:'Configúralo en /etc/fail2ban/jail.local (no edites jail.conf).'},
+{n:'auditctl',s:'Reglas de auditoría del kernel',syn:'sudo auditctl -w ruta -p permisos -k etiqueta',d:'auditd registra llamadas al sistema y accesos a archivos; auditctl define qué vigilar. La caja negra del sistema.',ex:[['sudo auditctl -w /etc/passwd -p wa -k vigila-passwd','vigila escrituras en /etc/passwd'],['sudo auditctl -l','lista reglas activas'],['sudo ausearch -k vigila-passwd','consulta los eventos registrados']],t:'Para que sobrevivan al reinicio, las reglas van en /etc/audit/rules.d/.'},
+{n:'sha256sum',s:'Verifica integridad con hashes',syn:'sha256sum [-c] archivo',d:'Calcula la huella SHA-256 de un archivo: si un solo bit cambia, el hash cambia. La prueba de que una descarga no está corrupta ni manipulada.',ex:[['sha256sum imagen.iso','calcula el hash'],['sha256sum -c sumas.txt','verifica muchos archivos contra su lista']],t:'Compara siempre el hash oficial de la web del proyecto antes de instalar una ISO.'},
+{n:'gpg',s:'Cifra, firma y verifica archivos',syn:'gpg [--verify|-c|--list-keys] ...',d:'Implementa OpenPGP: cifrado asimétrico y firmas digitales. Así se valida la autenticidad de paquetes e ISOs.',ex:[['gpg --verify archivo.sig archivo.iso','¿la firma es válida?'],['gpg -c secreto.txt','cifrado simétrico con contraseña'],['gpg --list-keys','tu almacén de claves']],t:'Importa primero la clave pública del firmante o la verificación no servirá de nada.'},
+{n:'last',alt:'/ lastb',s:'Historial de inicios de sesión',syn:'last [usuario] · lastb · last reboot',d:'Quién entró, desde dónde y cuándo (last); intentos fallidos (lastb) y reinicios. Primer paso de cualquier investigación.',ex:[['last','sesiones recientes'],['last -f /var/log/btmp','equivalente a lastb: intentos fallidos'],['last reboot','cuándo se reinició el equipo']],t:'Cruza last con /var/log/auth.log para rastrear IPs sospechosas.'},
+{n:'visudo',s:'Edita sudoers a prueba de errores',syn:'sudo visudo [-c]',d:'Abre /etc/sudoers con validación de sintaxis: un error ahí puede dejarte sin acceso root para siempre, y visudo lo impide.',ex:[['sudo visudo','edición segura'],['sudo visudo -c','solo comprueba la sintaxis']],t:'Prefiere siempre crear archivos en /etc/sudoers.d/ en vez de tocar el principal.'}
+]}
+]};
+
+/* ═══════════════════ RENDER ═══════════════════ */
+const ALLCATS=[...CATS,...ANEXO.cats];
+const TOTAL=ALLCATS.reduce((a,c)=>a+c.items.length,0);
+const byName={};
+ALLCATS.forEach(c=>c.items.forEach(i=>{byName[i.n.toLowerCase()]=i; if(i.alt)byName[i.alt.toLowerCase().replace(/[^a-z0-9]/g,'')]=i;}));
+
+const content=document.getElementById('content');
+const navlist=document.getElementById('navlist');
+const statsBox=document.getElementById('stats');
+let learned=new Set();
+try{learned=new Set(JSON.parse(localStorage.getItem('lx60')||'[]'));}catch(e){}
+function saveL(){try{localStorage.setItem('lx60',JSON.stringify([...learned]));}catch(e){}}
+
+statsBox.innerHTML=ALLCATS.map(c=>`
+  <div class="stat c-${c.id}" data-cat="${c.id}">
+    <span class="sq"></span><b data-count="${c.items.length}">0</b><span>${c.id==='basico'?'básicos':c.id==='inter'?'intermedios':c.id==='avanz'?'avanzados':c.lvl.replace('Anexo · ','red: ').replace('Anexo · ','')}</span>
+  </div>`).join('');
+/* corrige etiquetas */
+[...statsBox.children].forEach((el,i)=>{
+  const names=['15 básicos','30 intermedios','15 avanzados','red','seg. redes','seg. sistema'];
+  el.querySelector('span:last-child').textContent=names[i];
+  el.style.cursor='pointer';
+  el.onclick=()=>{document.getElementById('sec-'+el.dataset.cat)?.scrollIntoView({behavior:'smooth'});};
+});
+
+navlist.innerHTML=ALLCATS.map(c=>`
+  <button class="nav-item c-${c.id}" data-t="sec-${c.id}">
+    <span class="perm">drwxr-x</span><span class="nm">${c.id}/</span><span class="ct">${c.items.length}</span>
+  </button>`).join('');
+navlist.addEventListener('click',e=>{
+  const b=e.target.closest('.nav-item'); if(b)document.getElementById(b.dataset.t)?.scrollIntoView({behavior:'smooth'});
+});
+
+function cardHTML(c,it,idx){
+  const id=it.n.toLowerCase().replace(/[^a-z0-9]/g,'')+'-'+c.id;
+  return `<article class="cmd c-${c.id}" data-id="${id}" data-name="${it.n}" data-cat="${c.id}" data-txt="${(it.n+' '+it.s+' '+it.d+' '+it.ex.map(e=>e.join(' ')).join(' ')).toLowerCase()}" tabindex="0" style="transition-delay:${(idx%6)*55}ms">
+    <div class="tbar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="fname">${it.n}.1 — man</span>
+      <button class="chk" title="marcar como dominado" aria-label="marcar como dominado">✓</button>
+    </div>
+    <div class="cmd-head" role="button" aria-expanded="false">
+      <span class="pname">${it.n}${it.alt||''}</span>
+      <span class="lvl-tag">${c.lvl}</span><span class="arrow">▶</span>
+    </div>
+    <p class="short">${it.s}</p>
+    <div class="more"><div class="more-in"><div class="more-pad">
+      <div class="syn"><span class="lbl">sintaxis</span>${it.syn}</div>
+      <p class="dtxt">${it.d}</p>
+      <ul class="exs">${it.ex.map(e=>`<li><code>${e[0]}</code><span class="ed">${e[1]}</span><button class="copy" title="copiar">⧉ copiar</button></li>`).join('')}</ul>
+      <p class="tip"><b>TIP</b> — ${it.t}</p>
+    </div></div></div>
+  </article>`;
+}
+
+function secHTML(c){
+  return `<section class="lvl" id="sec-${c.id}">
+    <div class="sec-head">
+      <div>
+        <div class="prompt-line"><span class="u" style="color:var(--${c.id==='basico'?'green':c.id==='inter'?'amber':c.id==='avanz'?'red':c.id==='red'?'cyan':c.id==='segred'?'mag':'orange'})">ana@lab:${c.path}$</span> <span class="p">ls | wc -l → ${c.items.length}</span></div>
+        <p class="desc">${c.desc}</p>
+      </div>
+      <div class="sec-meta"><b class="sec-done">0</b>/${c.items.length} dominados</div>
+    </div>
+    <div class="sec-bar"><i style="background:var(--${c.id==='basico'?'green':c.id==='inter'?'amber':c.id==='avanz'?'red':c.id==='red'?'cyan':c.id==='segred'?'mag':'orange'})"></i></div>
+    <div class="grid">${c.items.map((it,i)=>cardHTML(c,it,i)).join('')}</div>
+  </section>`;
+}
+
+content.innerHTML=CATS.map(secHTML).join('')+
+  `<div class="divider" id="anexo"><h2>${ANEXO.titulo.split(' — ')[0]} <span>— ${ANEXO.titulo.split(' — ')[1]}</span></h2><span class="rule"></span><p>${ANEXO.desc}</p></div>`+
+  ANEXO.cats.map(secHTML).join('');
+
+document.getElementById('ptotal').textContent=TOTAL;
+
+/* ═══════════════════ INTERACCIÓN DE TARJETAS ═══════════════════ */
+const cardById={};
+document.querySelectorAll('.cmd').forEach(el=>cardById[el.dataset.id]=el);
+
+function toggleCard(el,open){
+  const willOpen=open!==undefined?open:!el.classList.contains('open');
+  el.classList.toggle('open',willOpen);
+  el.querySelector('.cmd-head').setAttribute('aria-expanded',willOpen);
+}
+content.addEventListener('click',e=>{
+  const card=e.target.closest('.cmd'); if(!card)return;
+  if(e.target.closest('.chk')){markDone(card);return;}
+  if(e.target.closest('.copy')){
+    const code=e.target.closest('li').querySelector('code').textContent;
+    copyText(code); return;
+  }
+  if(e.target.closest('.cmd-head'))toggleCard(card);
+});
+content.addEventListener('keydown',e=>{
+  const card=e.target.closest('.cmd');
+  if(card&&(e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();toggleCard(card);}
+});
+function markDone(card){
+  const id=card.dataset.id;
+  card.classList.toggle('done');
+  card.classList.contains('done')?learned.add(id):learned.delete(id);
+  saveL(); updateProgress();
+}
+function updateProgress(){
+  document.getElementById('pcount').textContent=learned.size;
+  document.getElementById('pfill').style.width=(learned.size/TOTAL*100)+'%';
+  ALLCATS.forEach(c=>{
+    const sec=document.getElementById('sec-'+c.id); if(!sec)return;
+    const done=[...sec.querySelectorAll('.cmd.done')].length;
+    sec.querySelector('.sec-done').textContent=done;
+    sec.querySelector('.sec-bar i').style.width=(done/c.items.length*100)+'%';
+  });
+}
+/* restaurar aprendidos */
+learned.forEach(id=>cardById[id]?.classList.add('done'));
+updateProgress();
+
+/* ═══════════════════ FILTROS + BÚSQUEDA ═══════════════════ */
+let fCat='all';
+const chips=[...document.querySelectorAll('.chip')];
+chips.forEach(ch=>ch.addEventListener('click',()=>{
+  chips.forEach(c=>c.classList.remove('on')); ch.classList.add('on');
+  fCat=ch.dataset.f; applyFilter();
+}));
+const searchInput=document.getElementById('search');
+searchInput.addEventListener('input',applyFilter);
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==searchInput&&document.activeElement.id!=='tin'){e.preventDefault();searchInput.focus();}
+  if(e.key==='Escape'){
+    if(searchInput.value){searchInput.value='';applyFilter();}
+    else document.querySelectorAll('.cmd.open').forEach(c=>toggleCard(c,false));
+    searchInput.blur();
+  }
+});
+function applyFilter(){
+  const q=searchInput.value.trim().toLowerCase();
+  let visible=0;
+  ALLCATS.forEach(c=>{
+    const sec=document.getElementById('sec-'+c.id);
+    let secVisible=0;
+    sec.querySelectorAll('.cmd').forEach(el=>{
+      const okCat=fCat==='all'||el.dataset.cat===fCat;
+      const okQ=!q||el.dataset.txt.includes(q);
+      const show=okCat&&okQ;
+      el.classList.toggle('hide',!show);
+      if(show)secVisible++;
+    });
+    sec.classList.toggle('hide',secVisible===0);
+    visible+=secVisible;
+  });
+  document.getElementById('nores').style.display=visible?'none':'block';
+  document.getElementById('rescount').textContent=q||fCat!=='all'?`→ ${visible} resultado${visible!==1?'s':''}`:'';
+}
+
+/* ═══════════════════ REVEAL AL SCROLL ═══════════════════ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.08});
+document.querySelectorAll('.cmd').forEach(el=>io.observe(el));
+
+/* ═══════════════════ TOAST + COPIAR ═══════════════════ */
+const toast=document.getElementById('toast');let toastT;
+function showToast(msg){
+  toast.textContent=msg;toast.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),2200);
+}
+function copyText(t){
+  const ok=()=>showToast('[ ok ] copiado al portapapeles');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(ok).catch(()=>fb());
+  }else fb();
+  function fb(){
+    const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');ok();}catch(e){showToast('[ err ] no se pudo copiar');}
+    ta.remove();
+  }
+}
+
+/* ═══════════════════ BOTONES DEL RAÍL ═══════════════════ */
+document.getElementById('btnrandom').addEventListener('click',()=>{
+  const visible=[...document.querySelectorAll('.cmd:not(.hide)')];
+  const pool=visible.length?visible:[...document.querySelectorAll('.cmd')];
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  const sec=pick.closest('section');
+  if(fCat!=='all'&&sec.classList.contains('hide')){
+    chips[0].click();
+  }
+  toggleCard(pick,true);
+  pick.scrollIntoView({behavior:'smooth',block:'center'});
+  pick.classList.remove('flash');void pick.offsetWidth;pick.classList.add('flash');
+  showToast('[ rnd ] '+pick.dataset.name);
+});
+document.getElementById('btndesc').addEventListener('click',()=>{
+  let txt='60 COMANDOS LINUX + ANEXO — CHEATSHEET\n'+'='.repeat(46)+'\n\n';
+  ALLCATS.forEach(c=>{
+    txt+=`\n### ${c.lvl.toUpperCase()} (${c.items.length}) — ${c.desc}\n${'-'.repeat(40)}\n`;
+    c.items.forEach(i=>{
+      txt+=`\n${i.n}${i.alt||''} — ${i.s}\n  sintaxis: ${i.syn}\n  ${i.d}\n`;
+      i.ex.forEach(e=>txt+=`    $ ${e[0]}   (${e[1]})\n`);
+      txt+=`  tip: ${i.t}\n`;
+    });
+  });
+  txt+='\nGenerado desde el manual interactivo — '+new Date().toLocaleDateString('es-ES')+'\n';
+  const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='comandos-linux-60-cheatsheet.txt';a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('[ ok ] cheatsheet descargado');
+});
+
+/* ═══════════════════ CONTADORES ANIMADOS ═══════════════════ */
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const target=+el.dataset.count;let cur=0;
+  const step=()=>{cur=Math.min(target,cur+1);el.textContent=cur;if(cur<target)requestAnimationFrame(step);};
+  setTimeout(step,300+Math.random()*400);
+});
+
+/* ═══════════════════ TERMINAL DE LA CABECERA ═══════════════════ */
+const tout=document.getElementById('tout'),tin=document.getElementById('tin');
+const P='<span class="p"><span class="h">estudiante@linux-lab</span>:~$</span> ';
+function addLine(html,cls){
+  const d=document.createElement('div');d.className='ln'+(cls?' '+cls:'');d.innerHTML=html;
+  tout.appendChild(d);tout.scrollTop=tout.scrollHeight;return d;
+}
+const boot=[
+  ['in','whoami'],['out','estudiante',''],
+  ['in','cat /etc/motd'],
+  ['out','─ 60 comandos esenciales · 3 niveles · anexo de redes y seguridad ─','cy'],
+  ['in','./cargar-modulos.sh --todo'],
+  ['out','[ ok ] módulo básico .............. 15/15 comandos','ok'],
+  ['out','[ ok ] módulo intermedio ......... 30/30 comandos','ok'],
+  ['out','[ ok ] módulo avanzado ........... 15/15 comandos','ok'],
+  ['out','[ ok ] anexos red & seguridad .... 26/26 comandos','ok'],
+  ['out','Listo. Escribe "help" para probar la terminal.','dm']
+];
+let bi=0;
+function bootStep(){
+  if(bi>=boot.length){tin.focus({preventScroll:true});return;}
+  const [type,text,cls]=boot[bi++];
+  if(type==='in'){
+    const line=addLine(P+'<span class="typed"></span><span class="caret"></span>');
+    const span=line.querySelector('.typed');let i=0;
+    const iv=setInterval(()=>{
+      span.textContent=text.slice(0,++i);tout.scrollTop=tout.scrollHeight;
+      if(i>=text.length){clearInterval(iv);line.querySelector('.caret')?.remove();setTimeout(bootStep,220);}
+    },34);
+  }else{
+    addLine(text,cls);setTimeout(bootStep,cls.startsWith('ok')?260:140);
+  }
+}
+setTimeout(bootStep,500);
+
+const hist=[];let hi=-1;
+function runCmd(raw){
+  const line=raw.trim();
+  addLine(P+escapeHTML(raw));
+  if(!line)return;
+  hist.push(line);hi=hist.length;
+  const [cmd,...rest]=line.split(/\s+/);
+  const key=cmd.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const restStr=rest.join(' ');
+  switch(key){
+    case 'help':
+      addLine('órdenes disponibles:','dm');
+      addLine('  man &lt;comando&gt;   abre la ficha de uno de los 86 comandos','');
+      addLine('  ls              lista las secciones del temario','');
+      addLine('  clear           limpia la pantalla','');
+      addLine('  whoami · date · pwd · uname  (sí, funcionan)','');
+      addLine('  exit            cierra sesión (es broma)','dm');
+      break;
+    case 'clear': tout.innerHTML=''; break;
+    case 'ls':
+      addLine(ALLCATS.map(c=>`<span style="color:var(--${colorOf(c.id)})">${c.id}/</span> <span class="dm">(${c.items.length})</span>`).join('  '));
+      break;
+    case 'whoami': addLine('estudiante'); break;
+    case 'pwd': addLine('/home/estudiante/comandos'); break;
+    case 'uname': addLine('Linux linux-lab 6.1.0-learn #60 SMP x86_64 GNU/Linux'); break;
+    case 'date': addLine(new Date().toLocaleString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})); break;
+    case 'exit':
+      addLine('logout','dm');
+      tin.disabled=true;setTimeout(()=>{tin.disabled=false;addLine('Sesión restaurada. Bienvenido de nuevo.','dm');},1400);
+      break;
+    case 'sudo':
+      addLine('estudiante no está en el archivo sudoers.','er');
+      addLine('Este incidente será reportado. 😏','dm');
+      break;
+    case 'man':{
+      const target=(rest[0]||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+      if(target&&byName[target])openMan(target);
+      else addLine('man: uso → man &lt;comando&gt;, p. ej. man grep','wa');
+      break;
+    }
+    default:
+      if(byName[key]){openMan(key);}
+      else addLine(`bash: ${escapeHTML(cmd)}: orden no encontrada — escribe "help"`,'er');
+  }
+}
+function colorOf(id){return {basico:'green',inter:'amber',avanz:'red',red:'cyan',segred:'mag',segsys:'orange'}[id];}
+function openMan(key){
+  const item=byName[key];
+  const el=[...document.querySelectorAll('.cmd')].find(c=>c.dataset.name.toLowerCase().replace(/[^a-z0-9]/g,'')===key);
+  if(!el){addLine('man: sin entrada para '+escapeHTML(item.n),'er');return;}
+  if(fCat!=='all'){chips[0].click();}
+  searchInput.value='';applyFilter();
+  addLine(`Abriendo manual de <b style="color:var(--green)">${item.n}</b>…`,'ok');
+  toggleCard(el,true);
+  setTimeout(()=>{
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+  },80);
+}
+function escapeHTML(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+tin.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){runCmd(tin.value);tin.value='';}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(hi>0)tin.value=hist[--hi];}
+  else if(e.key==='ArrowDown'){e.preventDefault();hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||'';}
+  else if(e.key==='Tab'){
+    e.preventDefault();
+    const cur=tin.value.trim().toLowerCase();
+    if(cur){
+      const match=Object.keys(byName).find(n=>n.startsWith(cur.replace(/[^a-z0-9]/g,'')));
+      if(match)tin.value='man '+match;
+    }
+  }
+});
+tout.addEventListener('click',()=>tin.focus({preventScroll:true}));
 </script>
 </body>
 </html>
+
